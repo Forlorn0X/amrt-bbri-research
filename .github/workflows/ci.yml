@@ -8,17 +8,43 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: python -m pip install --upgrade pip openpyxl
-      - name: Run database gates
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      # The canonical AMRT workbook is not in the repo, so CI rebuilds from the
+      # committed CSVs, then runs every gate, every query and the full test suite
+      # (the workbook rebuild test skips itself when the source is not mounted).
+      - name: Run every database gate
         run: python db/checks.py
-      - name: Run every saved query
+
+      - name: Run all eight saved queries
         run: python db/run_queries.py
+
+      - name: Run the test suite
+        run: python -m pytest tests -q
