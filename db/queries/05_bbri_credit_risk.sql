@@ -1,4 +1,8 @@
--- Q5: BBRI credit risk 2021-2025: NPL, coverage, cost of credit, provision growth.
+-- Q5: BBRI credit risk 2021-2025. NPL gross/net and coverage are the bank-only
+-- ratios as printed in BRI Annual Report 2025 (basis = 'bank_only_reported');
+-- cost of credit, provision growth and allowance/loans are derived here from
+-- consolidated statement lines (provision / average gross loans). 2021 has no
+-- prior year, so its cost-of-credit and growth cells are NULL by construction.
 WITH f AS (
     SELECT fiscal_year,
            MAX(CASE WHEN line_item = 'provision_expense' THEN value_idr_mn END) AS prov,

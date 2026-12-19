@@ -1,4 +1,6 @@
--- Q1: AMRT EBIT margin 2021-2030E, actual vs forecast, with YoY revenue growth.
+-- Q1: AMRT EBIT margin 2021A-2030E, actual vs forecast, with YoY revenue growth.
+-- Rows: one per fiscal_year (5 actual + 5 forecast, is_forecast flags which).
+-- Revenue is shown in IDR trillion; margin and growth are percent.
 SELECT fiscal_year,
        ROUND(SUM(CASE WHEN line_item = 'revenue_net' THEN value_idr_mn END) / 1e6, 1) AS revenue_idr_tn,
        ROUND(100.0 * SUM(CASE WHEN line_item = 'ebit' THEN value_idr_mn END)
