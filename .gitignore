@@ -10,3 +10,7 @@ venv/
 Thumbs.db
 .env
 .env.*
+
+# source files stay outside the repo; only the manifest is committed
+data/raw/*
+!data/raw/MANIFEST.json

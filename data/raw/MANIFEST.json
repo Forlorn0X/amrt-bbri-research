@@ -1,0 +1,50 @@
+{
+  "note": "Manifest only. Originals stay in C:/HermesOBD (read-only); no PDF or workbook is committed.",
+  "generated_from": "read-only hash pass",
+  "files": [
+    {
+      "source_id": 1,
+      "company": "AMRT",
+      "doc_type": "model",
+      "file_name": "AMRT_Financial_Model 1 (DCF FIXED).xlsx",
+      "path": "C:\\HermesOBD\\Equity Research Inspire\\AMRT_Financial_Model 1 (DCF FIXED).xlsx",
+      "bytes": 40193,
+      "sha256": "17bf5384a36d29304d6482f64a9d146b294a250940d52fa032ec2576c6111722",
+      "used_for": "AMRT actuals FY2021-FY2025, forecast FY2026E-FY2030E, DCF, sensitivity, comps",
+      "read_only": true
+    },
+    {
+      "source_id": 2,
+      "company": "BBRI",
+      "doc_type": "annual_report",
+      "file_name": "BBRI_AR_2025_EN.pdf",
+      "path": "C:\\HermesOBD\\NNSIF 5.0\\BBRI\\Filings\\Annual Report\\BBRI_AR_2025_EN.pdf",
+      "bytes": 19603922,
+      "sha256": "1eed5700df9f080acd10e8b38d542d2c132462c0cbadb26fd44205300ace6bd0",
+      "used_for": "BBRI consolidated statements pp. 26-29 and bank-only ratios pp. 31-32, FY2021-FY2025",
+      "read_only": true
+    },
+    {
+      "source_id": 3,
+      "company": "BBRI",
+      "doc_type": "csv",
+      "file_name": "BBRI_analyst_targets.csv",
+      "path": "C:\\HermesOBD\\NNSIF 5.0\\BBRI\\Equity Research\\BBRI_analyst_targets.csv",
+      "bytes": 1989,
+      "sha256": "105b508a9e90d35f121413ba54625f398e014baa359a1e4103680a3931a159f0",
+      "used_for": "10 broker target rows, secondary media reports",
+      "read_only": true
+    },
+    {
+      "source_id": 4,
+      "company": "BBRI",
+      "doc_type": "secondary_note",
+      "file_name": "README.md",
+      "path": "C:\\HermesOBD\\NNSIF 5.0\\BBRI\\Equity Research\\README.md",
+      "bytes": 2561,
+      "sha256": "998ecf7f52930c636a94b1c85121b6578db26d7b0c21e951925928c381f8a868",
+      "used_for": "market snapshot Rp3,180 at 22 Sep 2026 (secondary)",
+      "read_only": true
+    }
+  ]
+}
