@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AMRT &amp; BBRI research dashboard</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --muted: #6b6459;
+    --paper: #f6f1e8;
+    --card: #fffdf8;
+    --rule: #d9d0c1;
+    --amrt: #b0651d;
+    --amrt-soft: #e7c66b;
+    --bbri: #0e6a66;
+    --bbri-soft: #8fc3bc;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e9e3d8; color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 1280px; height: 800px; background: var(--paper); margin: 18px auto;
+    padding: 34px 42px 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .strip { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: var(--muted);
+    letter-spacing: .02em; border-bottom: 1px solid var(--rule); padding-bottom: 9px; }
+  .strip .co { font-weight: 700; color: var(--ink); font-size: 13px; letter-spacing: .06em; }
+  .strip .co span { color: var(--muted); font-weight: 400; letter-spacing: .02em; }
+  .strip .tag { padding: 2px 8px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); }
+  .strip .date { margin-left: auto; }
+  h1 { font-size: 25px; font-weight: 650; letter-spacing: -.01em; margin: 20px 0 2px; }
+  .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .kpis { display: flex; gap: 12px; margin-bottom: 14px; }
+  .kpi { flex: 1; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+  .kpi b { display: block; font-size: 19px; font-weight: 650; }
+  .kpi span { font-size: 11px; color: var(--muted); }
+  .grid { display: flex; gap: 14px; flex: 1; min-height: 0; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px 10px;
+    display: flex; flex-direction: column; min-width: 0; }
+  .card h2 { font-size: 13.5px; font-weight: 650; margin: 0 0 2px; }
+  .card .why { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .card svg { width: 100%; height: auto; }
+  .card.fit { justify-content: center; }
+  .card.fit svg { width: auto; height: 100%; max-width: 100%; max-height: 296px; margin: 0 auto; }
+  .notes { font-size: 10.5px; color: var(--muted); line-height: 1.45; padding: 10px 0 14px; border-top: 1px solid var(--rule); margin-top: 12px; }
+  .notes b { color: var(--ink); font-weight: 600; }
+  .legend { display: flex; gap: 16px; font-size: 10.5px; color: var(--muted); margin: 2px 0 4px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  svg text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  .ax { fill: var(--muted); font-size: 10px; }
+  .val { fill: var(--ink); font-size: 10px; font-weight: 600; }
+  table.matrix { border-collapse: collapse; width: 100%; font-size: 12px; }
+  table.matrix th, table.matrix td { border-bottom: 1px solid var(--rule); padding: 7px 6px; text-align: left; vertical-align: top; }
+  table.matrix th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  table.matrix td.n { font-size: 14px; font-weight: 650; white-space: nowrap; }
+  table.matrix td.b { color: var(--muted); font-size: 10.5px; }
+  .foot { position: absolute; bottom: 0; left: 42px; right: 42px; height: 26px; display: flex; align-items: center;
+    font-size: 10px; color: var(--muted); border-top: 1px solid var(--rule); }
+  .foot .pg { margin-left: auto; letter-spacing: .08em; }
+  @page { size: 13.333in 8.333in; margin: 0; }
+  @media print {
+    html, body { background: none; }
+    .page { margin: 0; page-break-after: always; break-after: page; box-shadow: none; }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: AMRT ==================== -->
+<section class="page">
+  <header class="strip">
+    <div class="co">AMRT <span>retail &middot; IDR</span></div>
+    <div class="tag">Actuals FY2021&ndash;FY2025 &middot; 2026E&ndash;2030E are model estimates</div>
+    <div class="date">Last updated 19 Dec 2026</div>
+  </header>
+  <h1>AMRT: can margins and DCF assumptions hold?</h1>
+  <div class="sub">Revenue keeps growing, but EBIT margin has not regained its 2023 peak; most of the DCF value sits in the terminal assumption.</div>
+
+  <div class="kpis">
+    <div class="kpi"><b>10.53%</b><span>revenue CAGR 2021&ndash;2025</span></div>
+    <div class="kpi"><b>15.36%</b><span>attributable net income CAGR 2021&ndash;2025</span></div>
+    <div class="kpi"><b>76.8%</b><span>terminal value share of DCF enterprise value</span></div>
+    <div class="kpi"><b>+60.2%</b><span>DCF base Rp2,106.59 vs Rp1,315 anchor</span></div>
+  </div>
+
+  <div class="grid" style="height: 386px; flex: none;">
+    <div class="card fit" style="flex: 1.15;">
+      <h2>1A &middot; Revenue keeps rising, margin does not</h2>
+      <div class="why">EBIT margin % (top panel) and net revenue, IDR tn (bottom panel), 2021A&ndash;2030E. Dashed = forecast.</div>
+      <div class="legend">
+        <span><i style="background: var(--amrt);"></i>actual</span>
+        <span><i style="background: var(--amrt-soft);"></i>forecast</span>
+        <span><i style="background: none; border-top: 2px solid var(--ink); height: 2px; border-radius: 0;"></i>EBIT margin</span>
+      </div>
+      <svg viewBox="0 0 620 268" role="img" aria-label="AMRT revenue and EBIT margin 2021 to 2030">
+        <!-- margin panel -->
+        <line x1="30" y1="100" x2="610" y2="100" stroke="#d9d0c1" stroke-width="1"/>
+        <text class="ax" x="30" y="14">EBIT margin %</text>
+        <text class="ax" x="606" y="103" text-anchor="end">3.0</text>
+        <text class="ax" x="606" y="17" text-anchor="end">4.3</text>
+        <polyline fill="none" stroke="#1d1d1f" stroke-width="2.2"
+          points="60,82.8 118,45.2 176,29.9 234,72.3 292,63.1"/>
+        <polyline fill="none" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="5 4"
+          points="292,63.1 350,63.1 408,56.9 466,50.8 524,44.6 582,38.5"/>
+        <circle cx="176" cy="29.9" r="3.2" fill="#1d1d1f"/>
+        <text class="val" x="176" y="22" text-anchor="middle">4.14</text>
+        <circle cx="234" cy="72.3" r="3.2" fill="#1d1d1f"/>
+        <text class="val" x="234" y="63" text-anchor="middle">3.45</text>
+        <text class="val" x="582" y="54" text-anchor="middle">4.00</text>
+
+        <!-- revenue panel -->
+        <text class="ax" x="30" y="128">Net revenue, IDR tn</text>
+        <line x1="30" y1="250" x2="610" y2="250" stroke="#1d1d1f" stroke-width="1"/>
+        <line x1="30" y1="188.9" x2="610" y2="188.9" stroke="#e5ddcf" stroke-width="1"/>
+        <line x1="30" y1="219.4" x2="610" y2="219.4" stroke="#e5ddcf" stroke-width="1"/>
+        <text class="ax" x="36" y="184" text-anchor="start">100</text>
+        <text class="ax" x="36" y="215" text-anchor="start">50</text>
+        <rect x="43" y="198.1" width="34" height="51.9" fill="var(--amrt)"/>
+        <rect x="101" y="190.8" width="34" height="59.2" fill="var(--amrt)"/>
+        <rect x="159" y="184.7" width="34" height="65.3" fill="var(--amrt)"/>
+        <rect x="217" y="177.8" width="34" height="72.2" fill="var(--amrt)"/>
+        <rect x="275" y="172.6" width="34" height="77.4" fill="var(--amrt)"/>
+        <rect x="333" y="166.8" width="34" height="83.2" fill="var(--amrt-soft)"/>
+        <rect x="391" y="160.9" width="34" height="89.1" fill="var(--amrt-soft)"/>
+        <rect x="449" y="155.1" width="34" height="94.9" fill="var(--amrt-soft)"/>
+        <rect x="507" y="149.4" width="34" height="100.6" fill="var(--amrt-soft)"/>
+        <rect x="565" y="143.9" width="34" height="106.1" fill="var(--amrt-soft)"/>
+        <text class="val" x="292" y="166" text-anchor="middle">126.7</text>
+        <text class="val" x="582" y="138" text-anchor="middle">173.6</text>
+        <text class="ax" x="60" y="264" text-anchor="middle">2021</text>
+        <text class="ax" x="118" y="264" text-anchor="middle">2022</text>
+        <text class="ax" x="176" y="264" text-anchor="middle">2023</text>
+        <text class="ax" x="234" y="264" text-anchor="middle">2024</text>
+        <text class="ax" x="292" y="264" text-anchor="middle">2025</text>
+        <text class="ax" x="350" y="264" text-anchor="middle">2026E</text>
+        <text class="ax" x="408" y="264" text-anchor="middle">2027E</text>
+        <text class="ax" x="466" y="264" text-anchor="middle">2028E</text>
+        <text class="ax" x="524" y="264" text-anchor="middle">2029E</text>
+        <text class="ax" x="582" y="264" text-anchor="middle">2030E</text>
+      </svg>
+    </div>
+
+    <div class="card fit" style="flex: 1;">
+      <h2>1B &middot; Valuation sits above the price, but the bear case barely does</h2>
+      <div class="why">Rp/share by method against the primary price anchor Rp1,315 (7 Sep 2026).</div>
+      <svg viewBox="0 0 620 268" role="img" aria-label="AMRT valuation methods versus price">
+        <line x1="140" y1="20" x2="140" y2="240" stroke="#d9d0c1" stroke-width="1"/>
+        <line x1="140" y1="244" x2="600" y2="244" stroke="#d9d0c1" stroke-width="1"/>
+        <!-- price reference -->
+        <line x1="392" y1="20" x2="392" y2="240" stroke="#1d1d1f" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text class="val" x="392" y="16" text-anchor="middle">price 1,315</text>
+
+        <text class="ax" x="132" y="44" text-anchor="end">DCF bull</text>
+        <rect x="140" y="32" width="431.1" height="20" fill="var(--amrt)"/>
+        <text class="val" x="577" y="46">2,249</text>
+
+        <text class="ax" x="132" y="89" text-anchor="end">DCF base</text>
+        <rect x="140" y="77" width="403.8" height="20" fill="var(--amrt)"/>
+        <text class="val" x="550" y="91">2,107</text>
+
+        <text class="ax" x="132" y="134" text-anchor="end">50/50 target</text>
+        <rect x="140" y="122" width="382.9" height="20" fill="#c89a63"/>
+        <text class="val" x="529" y="136">1,998</text>
+
+        <text class="ax" x="132" y="179" text-anchor="end">Relative</text>
+        <rect x="140" y="167" width="362.0" height="20" fill="#c89a63"/>
+        <text class="val" x="508" y="181">1,889</text>
+
+        <text class="ax" x="132" y="224" text-anchor="end">DCF bear</text>
+        <rect x="140" y="212" width="269.0" height="20" fill="var(--amrt-soft)"/>
+        <text class="val" x="415" y="226">1,404</text>
+        <text class="ax" x="140" y="260">0</text>
+        <text class="ax" x="600" y="260" text-anchor="end">2,400 Rp/share</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="notes">
+    <b>Data notes.</b> Price anchor Rp1,315 on 7 Sep 2026 (the model's primary price; a Rp1,300 snapshot from 15 Sep 2026 is stored but not shown). Upside is computed in SQL as value / price &minus; 1. 2026E&ndash;2030E are the model's assumptions, not company guidance. Terminal value is 76.8% of the base-case enterprise value (77.3% bull, 71.0% bear), so the valuation leans on the terminal assumption. Peer set behind the relative value includes non-pure minimarket players. The stale Rp1,933 model vintage is excluded and asserted absent.
+  </div>
+  <div class="foot"><span>Sources: AMRT FIXED model; db/amrt_bbri.sqlite; queries 01, 03, 04 &middot; see docs/sources.md</span><span class="pg">PAGE 1 / 3</span></div>
+</section>
+
+<!-- ==================== PAGE 2: BBRI ==================== -->
+<section class="page">
+  <header class="strip">
+    <div class="co">BBRI <span>bank &middot; IDR</span></div>
+    <div class="tag">Actuals FY2021&ndash;FY2025 &middot; no forecast model</div>
+    <div class="date">Last updated 19 Dec 2026</div>
+  </header>
+  <h1>BBRI: is credit quality paying for growth?</h1>
+  <div class="sub">Loans grew 12.3% in FY2025, but gross NPL rose, coverage fell and cost of credit climbed, while attributable profit fell 5.5%.</div>
+
+  <div class="kpis">
+    <div class="kpi"><b>3.29%</b><span>gross NPL FY2025 (2.82% in 2022)</span></div>
+    <div class="kpi"><b>165.1%</b><span>NPL coverage FY2025 (291.5% in 2022)</span></div>
+    <div class="kpi"><b>3.25%</b><span>cost of credit FY2025 (2.45% in 2023)</span></div>
+    <div class="kpi"><b>16.84%</b><span>ROE bank-only FY2025 (18.25% in 2023)</span></div>
+  </div>
+
+  <div class="grid" style="height: 386px; flex: none;">
+    <div class="card fit" style="flex: 1.15;">
+      <h2>2A &middot; Credit risk is rising on every measure</h2>
+      <div class="why">Bank-only NPL gross %, NPL coverage % (right axis) and derived cost of credit %, 2021&ndash;2025.</div>
+      <div class="legend">
+        <span><i style="background: var(--bbri);"></i>NPL gross</span>
+        <span><i style="background: #c0562b;"></i>cost of credit</span>
+        <span><i style="background: none; border-top: 2px dashed var(--bbri-soft); height: 2px; border-radius: 0;"></i>NPL coverage (right axis)</span>
+      </div>
+      <svg viewBox="0 0 620 268" role="img" aria-label="BBRI credit risk 2021 to 2025">
+        <line x1="30" y1="230" x2="610" y2="230" stroke="#1d1d1f" stroke-width="1"/>
+        <line x1="30" y1="130" x2="610" y2="130" stroke="#e5ddcf" stroke-width="1"/>
+        <line x1="30" y1="30" x2="610" y2="30" stroke="#e5ddcf" stroke-width="1"/>
+        <text class="ax" x="34" y="26">%, left axis 0-4</text>
+        <text class="ax" x="606" y="26" text-anchor="end">coverage %, right axis 150-300</text>
+        <!-- NPL gross -->
+        <polyline fill="none" stroke="var(--bbri)" stroke-width="2.4" points="60,76 190,89 320,74 450,83 580,65.5"/>
+        <circle cx="60" cy="76" r="3.4" fill="var(--bbri)"/><circle cx="190" cy="89" r="3.4" fill="var(--bbri)"/>
+        <circle cx="320" cy="74" r="3.4" fill="var(--bbri)"/><circle cx="450" cy="83" r="3.4" fill="var(--bbri)"/>
+        <circle cx="580" cy="65.5" r="3.4" fill="var(--bbri)"/>
+        <text class="val" x="580" y="56" text-anchor="middle">3.29</text>
+        <!-- cost of credit -->
+        <polyline fill="none" stroke="#c0562b" stroke-width="2.4" points="190,104.5 320,107.5 450,70.5 580,67.5"/>
+        <circle cx="190" cy="104.5" r="3.4" fill="#c0562b"/><circle cx="320" cy="107.5" r="3.4" fill="#c0562b"/>
+        <circle cx="450" cy="70.5" r="3.4" fill="#c0562b"/><circle cx="580" cy="67.5" r="3.4" fill="#c0562b"/>
+        <text class="val" x="580" y="86" text-anchor="middle" fill="#c0562b">3.25</text>
+        <!-- coverage -->
+        <polyline fill="none" stroke="var(--bbri-soft)" stroke-width="2.4" stroke-dasharray="6 4"
+          points="60,59.2 190,41.3 320,143 450,164.1 580,209.8"/>
+        <circle cx="60" cy="59.2" r="3.4" fill="var(--bbri-soft)"/><circle cx="190" cy="41.3" r="3.4" fill="var(--bbri-soft)"/>
+        <circle cx="320" cy="143" r="3.4" fill="var(--bbri-soft)"/><circle cx="450" cy="164.1" r="3.4" fill="var(--bbri-soft)"/>
+        <circle cx="580" cy="209.8" r="3.4" fill="var(--bbri-soft)"/>
+        <text class="val" x="580" y="224" text-anchor="middle" fill="#6f8f89">165</text>
+        <text class="ax" x="60" y="252" text-anchor="middle">2021</text>
+        <text class="ax" x="190" y="252" text-anchor="middle">2022</text>
+        <text class="ax" x="320" y="252" text-anchor="middle">2023</text>
+        <text class="ax" x="450" y="252" text-anchor="middle">2024</text>
+        <text class="ax" x="580" y="252" text-anchor="middle">2025</text>
+      </svg>
+    </div>
+
+    <div class="card fit" style="flex: 1;">
+      <h2>2B &middot; Growing balance sheet, shrinking profit</h2>
+      <div class="why">NII and attributable net income, IDR tn (columns), with ROE bank-only % (line), 2021&ndash;2025.</div>
+      <div class="legend">
+        <span><i style="background: var(--bbri);"></i>NII</span>
+        <span><i style="background: var(--bbri-soft);"></i>net income attributable</span>
+        <span><i style="background: none; border-top: 2px solid #c0562b; height: 2px; border-radius: 0;"></i>ROE bank-only</span>
+      </div>
+      <svg viewBox="0 0 620 268" role="img" aria-label="BBRI NII, net income and ROE 2021 to 2025">
+        <line x1="30" y1="230" x2="610" y2="230" stroke="#1d1d1f" stroke-width="1"/>
+        <line x1="30" y1="135" x2="610" y2="135" stroke="#e5ddcf" stroke-width="1"/>
+        <text class="ax" x="34" y="26">IDR tn, left axis 0-160</text>
+        <text class="ax" x="606" y="26" text-anchor="end">ROE %, right axis 10-20</text>
+        <rect x="58" y="94.5" width="20" height="135.5" fill="var(--bbri)"/>
+        <rect x="82" y="193.1" width="20" height="36.9" fill="var(--bbri-soft)"/>
+        <rect x="178" y="82.1" width="20" height="147.9" fill="var(--bbri)"/>
+        <rect x="202" y="169.2" width="20" height="60.8" fill="var(--bbri-soft)"/>
+        <rect x="298" y="69.5" width="20" height="160.5" fill="var(--bbri)"/>
+        <rect x="322" y="158.6" width="20" height="71.4" fill="var(--bbri-soft)"/>
+        <rect x="418" y="60.6" width="20" height="169.4" fill="var(--bbri)"/>
+        <rect x="442" y="158.8" width="20" height="71.2" fill="var(--bbri-soft)"/>
+        <rect x="538" y="51.3" width="20" height="178.7" fill="var(--bbri)"/>
+        <rect x="562" y="162.7" width="20" height="67.3" fill="var(--bbri-soft)"/>
+        <polyline fill="none" stroke="#c0562b" stroke-width="2.4" points="80,152.3 200,101.6 320,73.3 440,70.4 560,100"/>
+        <circle cx="80" cy="152.3" r="3.4" fill="#c0562b"/><circle cx="200" cy="101.6" r="3.4" fill="#c0562b"/>
+        <circle cx="320" cy="73.3" r="3.4" fill="#c0562b"/><circle cx="440" cy="70.4" r="3.4" fill="#c0562b"/>
+        <circle cx="560" cy="100" r="3.4" fill="#c0562b"/>
+        <text class="val" x="560" y="116" text-anchor="middle" fill="#c0562b">16.84</text>
+        <text class="val" x="440" y="60" text-anchor="middle" fill="#c0562b">18.40</text>
+        <text class="ax" x="80" y="252" text-anchor="middle">2021</text>
+        <text class="ax" x="200" y="252" text-anchor="middle">2022</text>
+        <text class="ax" x="320" y="252" text-anchor="middle">2023</text>
+        <text class="ax" x="440" y="252" text-anchor="middle">2024</text>
+        <text class="ax" x="560" y="252" text-anchor="middle">2025</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="notes">
+    <b>Data notes.</b> Bank-only ratios as printed in BRI Annual Report 2025 pp. 31&ndash;32; consolidated statutory figures from pp. 26&ndash;29; 2024 comparatives restated. Cost of credit is derived (provision expense / average gross loans) and is not a printed ratio; 2021 has no prior year, so it is blank. Strengths alongside the risks: CAR 21.06% (from 25.28% in 2021) and CASA 70.89%. No H1-2026 media numbers are shown.
+  </div>
+  <div class="foot"><span>Sources: BBRI Annual Report 2025; db/amrt_bbri.sqlite; queries 05, 06 &middot; see docs/metric-bases.md</span><span class="pg">PAGE 2 / 3</span></div>
+</section>
+
+<!-- ==================== PAGE 3: SNAPSHOT ==================== -->
+<section class="page">
+  <header class="strip">
+    <div class="co">AMRT &amp; BBRI <span>side by side &middot; IDR</span></div>
+    <div class="tag">FY2025 actuals &middot; prices 7&ndash;22 Sep 2026</div>
+    <div class="date">Last updated 19 Dec 2026</div>
+  </header>
+  <h1>Snapshot: a consumer compounder and a bank, side by side</h1>
+  <div class="sub">Same country, same currency, different engines: AMRT grows profit with retail margins, BBRI grows loans while profit and asset quality weaken.</div>
+
+  <div class="grid" style="height: 500px; flex: none;">
+    <div class="card" style="flex: 1;">
+      <h2>3A &middot; Four metrics, two bases, never blended</h2>
+      <div style="flex: none;"></div>
+      <div class="why">FY2025. Each cell carries its unit and basis.</div>
+      <table class="matrix">
+        <tr><th style="width: 26%;">Metric</th><th style="width: 37%;">AMRT</th><th style="width: 37%;">BBRI</th></tr>
+        <tr>
+          <td>Top-line growth</td>
+          <td class="n">+7.2%</td>
+          <td class="n">+12.3% loans</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td class="b">revenue, consolidated</td>
+          <td class="b">gross loans, consolidated; NII +5.5%</td>
+        </tr>
+        <tr>
+          <td>Attributable net income growth</td>
+          <td class="n">+8.35%</td>
+          <td class="n">&minus;5.49%</td>
+        </tr>
+        <tr>
+          <td>ROE</td>
+          <td class="n">17.60%</td>
+          <td class="n">16.84%</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td class="b">net income / total equity incl. NCI</td>
+          <td class="b">bank-only, as reported</td>
+        </tr>
+        <tr>
+          <td>Upside vs price</td>
+          <td class="n">+60.2%</td>
+          <td class="n">+27.5%</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td class="b">DCF base 2,107 vs 1,315</td>
+          <td class="b">12m target median 4,055 vs 3,180</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card fit" style="flex: 1.2;">
+      <h2>3B &middot; Where the price sits among the estimates</h2>
+      <div class="why">Rp/share. Each dot is one estimate; the ring is the price. AMRT: DCF and relative values. BBRI: broker targets only (Bareksa is a technical call).</div>
+      <svg viewBox="0 0 620 230" role="img" aria-label="AMRT and BBRI estimates versus price">
+        <line x1="40" y1="180" x2="600" y2="180" stroke="#1d1d1f" stroke-width="1"/>
+        <line x1="40" y1="30" x2="40" y2="180" stroke="#d9d0c1" stroke-width="1"/>
+        <text class="ax" x="40" y="197" text-anchor="middle">1,000 Rp</text>
+        <text class="ax" x="173" y="197" text-anchor="middle">2,000</text>
+        <text class="ax" x="307" y="197" text-anchor="middle">3,000</text>
+        <text class="ax" x="440" y="197" text-anchor="middle">4,000</text>
+        <text class="ax" x="573" y="197" text-anchor="middle">5,000</text>
+
+        <text class="ax" x="34" y="66" text-anchor="end">AMRT</text>
+        <line x1="40" y1="72" x2="600" y2="72" stroke="#efe8db" stroke-width="1"/>
+        <circle cx="82" cy="72" r="6" fill="none" stroke="var(--amrt)" stroke-width="2"/>
+        <text class="val" x="82" y="52" text-anchor="middle" fill="var(--amrt)">1,315</text>
+        <circle cx="93.8" cy="72" r="4.5" fill="var(--amrt-soft)"/>
+        <circle cx="158.5" cy="72" r="4.5" fill="#c89a63"/>
+        <circle cx="173" cy="72" r="4.5" fill="#c89a63"/>
+        <circle cx="187.6" cy="72" r="4.5" fill="var(--amrt)"/>
+        <circle cx="206.6" cy="72" r="4.5" fill="var(--amrt)"/>
+        <text class="ax" x="206.6" y="92" text-anchor="middle">1,404&ndash;2,249</text>
+
+        <text class="ax" x="34" y="136" text-anchor="end">BBRI</text>
+        <line x1="40" y1="142" x2="600" y2="142" stroke="#efe8db" stroke-width="1"/>
+        <circle cx="330.7" cy="142" r="6" fill="none" stroke="var(--bbri)" stroke-width="2"/>
+        <text class="val" x="330.7" y="122" text-anchor="middle" fill="var(--bbri)">3,180</text>
+        <circle cx="360" cy="142" r="4.5" fill="#b7d9d3"/>
+        <circle cx="380" cy="142" r="3.5" fill="#e2e2e2"/>
+        <circle cx="394.5" cy="142" r="4.5" fill="var(--bbri-soft)"/>
+        <circle cx="411.5" cy="142" r="4.5" fill="var(--bbri-soft)"/>
+        <circle cx="440" cy="142" r="4.5" fill="var(--bbri-soft)"/>
+        <circle cx="441.3" cy="142" r="4.5" fill="var(--bbri-soft)"/>
+        <circle cx="453.3" cy="142" r="4.5" fill="var(--bbri-soft)"/>
+        <circle cx="506.7" cy="142" r="4.5" fill="var(--bbri)"/>
+        <circle cx="520" cy="142" r="4.5" fill="var(--bbri)"/>
+        <circle cx="560" cy="142" r="4.5" fill="var(--bbri)"/>
+        <line x1="447.3" y1="132" x2="447.3" y2="152" stroke="var(--bbri)" stroke-width="1.6"/>
+        <text class="ax" x="447.3" y="166" text-anchor="middle">median 4,055</text>
+        <text class="ax" x="560" y="132" text-anchor="middle">4,900</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="notes">
+    <b>Data notes.</b> Prices as of 7&ndash;22 Sep 2026: AMRT Rp1,315 (7 Sep), BBRI Rp3,180 (22 Sep, secondary snapshot, not an audited price). BBRI targets are media-reported secondary data (10 calls); the 12m fundamental median is Rp4,055 from 8 calls spanning Rp3,659&ndash;4,900 (+15.1% to +54.1%); JPMorgan's Rp3,400 has a Jun-2027 horizon and the Bareksa call is technical, so neither is in that median. AMRT ROE uses total equity including NCI (17.60%); BBRI ROE is the bank-only reported ratio (16.84%). Nothing here is a recommendation.
+  </div>
+  <div class="foot"><span>Sources: db/amrt_bbri.sqlite; queries 03, 07, 08; BBRI targets CSV &middot; see docs/metric-bases.md</span><span class="pg">PAGE 3 / 3</span></div>
+</section>
+
+</body>
+</html>

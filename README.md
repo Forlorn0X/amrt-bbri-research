@@ -8,14 +8,23 @@ This is the SQL layer of a three-part plan (SQL layer, Power BI pages, short int
 
 ```
 db/
-  build.sql        schema: 7 tables + 3 views
-  etl.py           rebuilds the database (AMRT read from the canonical workbook, BBRI from CSVs)
-  checks.sql       12 hard gates (row counts, known audited values, identities, no stale vintage)
+  build.sql        schema v2: 8 tables + 3 views (see docs/DATA_CONTRACT.md)
+  etl.py           rebuilds the database atomically (AMRT from the canonical workbook, BBRI from CSVs)
+  checks.sql       16 hard gates (row counts, known audited values, identities, no stale vintage, forecast scope)
   checks.py        runs checks.sql, exits 1 on any failure
-  run_queries.py   runs every saved query, exits 1 if one returns nothing
+  run_queries.py   runs every saved query, exits 1 if one returns nothing (--json for machine output)
   queries/         eight numbered analysis queries
   data/            the CSVs that feed the loader, each row traced to a document and page
   amrt_bbri.sqlite the built database (committed so the checks and queries run without the source files)
+docs/
+  DATA_CONTRACT.md schema v2 contract: what changed and why (owner: architecture)
+  sources.md       the four sources, what each is used for and what was excluded
+  metric-bases.md  consolidated vs bank-only bases, unit by unit
+tests/
+  test_db.py       75 tests: anchors, row counts, identities, absence of stale vintage, CSV-only and workbook rebuilds
+dashboard/
+  AMRT_BBRI_dashboard.html  three-page dashboard, print-ready (own SVG charts, no external assets)
+  AMRT_BBRI_dashboard.pdf   PDF export of the three pages
 ```
 
 ## Sources
@@ -27,28 +36,42 @@ db/
 | `BBRI_analyst_targets.csv` | 10 broker targets | media-reported, secondary |
 | BBRI README and methodology dossier | Rp3,180 price snapshot | secondary, dated 22 Sep 2026 |
 
-Every fact row carries a `source_id`, and `dim_source` records the file and page.
+Every fact row carries a `source_id`, and `dim_source` records the file and page. Details in `docs/sources.md`.
 
 ## Honesty rules baked in
 
 - AMRT forecast years are flagged `is_forecast = 1`; nothing else is forecast.
 - BBRI bank-only ratios are labelled `bank_only_reported`, never mixed with consolidated figures.
-- Valuation upside is computed in SQL from the price anchor, never stored as a fetched percentage.
+- Price lives in its own table (`dim_price`) with one primary anchor per company, enforced by a partial unique index; valuation upside is computed in SQL (`v_valuation_priced`), never stored as a fetched percentage.
 - The loader refuses the stale Rp1,933 model vintage and asserts the Rp2,106.59 DCF base and Rp1,997.73 50/50 target.
+- The loader builds a temp database, asserts everything, and only then replaces the old file: a failed load leaves the previous database untouched.
 
 ## Rebuild and verify
 
 ```bash
 python db/etl.py         # needs the AMRT workbook at its C:\HermesOBD path
-python db/checks.py      # 12 gates, must all pass
+python db/checks.py      # 16 gates, must all pass
 python db/run_queries.py # all 8 queries must return rows
+python -m pytest tests -q
 ```
 
 `etl.py` is idempotent: it drops and recreates the database in one transaction.
+
+CI (`.github/workflows/ci.yml`) runs the gates, all eight queries and pytest on Ubuntu and Windows for every push and pull request. Repo: https://github.com/Forlorn0X/amrt-bbri-research
+
+## Dashboard
+
+`dashboard/AMRT_BBRI_dashboard.html` (with its PDF export) is a three-page dashboard built from the verified query output:
+
+1. **AMRT: can margins and DCF assumptions hold?** Revenue vs EBIT margin 2021A-2030E (forecast years dashed and lighter) and the valuation methods against the Rp1,315 price.
+2. **BBRI: is credit quality paying for growth?** NPL gross, NPL coverage and derived cost of credit, plus NII, attributable net income and ROE (bank-only).
+3. **Snapshot:** AMRT vs BBRI side by side, with each value's basis labelled, and where the price sits among the estimates.
+
+It is plain HTML with inline SVG, so it opens in any browser and prints to three 16:9 pages with no external assets. Re-export the PDF from Edge or Chrome: `--headless --print-to-pdf` on the HTML file.
 
 ## Limits
 
 - BBRI has no spreadsheet model, so it is actuals plus third-party targets only.
 - The AMRT model's forecast is an assumption set, not a filing fact.
 - Terminal value is about 77% of AMRT's DCF enterprise value, so the valuation leans on the terminal assumption.
-- Power BI pages are not built here: Power BI Desktop and a SQLite ODBC driver are not installed on this machine.
+- BBRI has no price in the database, so query 07 uses a documented, dated secondary snapshot (Rp3,180) until one is loaded.
