@@ -4,6 +4,10 @@ A small, auditable SQLite data layer for two Indonesian listed companies: AMRT (
 
 This is the SQL layer of a three-part plan (SQL layer, Power BI pages, short interview story). It is research and educational material only, not investment advice.
 
+![AMRT dashboard page 1: revenue 2021A-2030E with EBIT margin, and valuation methods against the Rp1,315 price anchor](dashboard/preview/exhibit-page1.png)
+
+The full set: [page 1 AMRT](dashboard/preview/exhibit-page1.png), [page 2 BBRI](dashboard/preview/exhibit-page2.png), [page 3 side by side](dashboard/preview/exhibit-page3.png). Every number on them comes from the saved SQL queries.
+
 ## What is here
 
 ```
@@ -25,6 +29,8 @@ tests/
 dashboard/
   AMRT_BBRI_dashboard.html  three-page dashboard, print-ready (own SVG charts, no external assets)
   AMRT_BBRI_dashboard.pdf   PDF export of the three pages
+  AMRT_BBRI_institutional.html  the same three pages in the institutional editorial style (source of the previews)
+  preview/                  page PNGs used in this README and as GitHub examples
 ```
 
 ## Sources

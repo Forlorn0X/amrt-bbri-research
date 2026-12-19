@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDX Equity Research — AMRT &amp; BBRI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — INSTITUTIONAL EDITORIAL SYSTEM
+       ========================================================================== */
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F0EA;
+      --ink: #14171A;
+      --ink-secondary: #3E454D;
+      --muted: #5C646C;
+      --rule: #DFDCD4;
+      --rule-strong: #14171A;
+
+      --amrt: #9A4D12;
+      --amrt-mid: #C47F45;
+      --amrt-soft: #DFB584;
+
+      --bbri: #0B5C59;
+      --bbri-soft: #78ACA7;
+
+      --risk: #B33A2B;
+
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 2px;
+      --nav-h: 52px;
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+      overflow-x: clip;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    /* Global tabular numerals for financial precision */
+    .num, .kpi-val, table, td, th, svg text {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       LAYOUT CONTAINER — EQUAL CONTENT EDGES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-inline: clamp(16px, 3.5vw, 40px);
+    }
+
+    /* ==========================================================================
+       STICKY HEADER NAVIGATION
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--rule);
+      display: inline-block;
+    }
+
+    .brand-tickers {
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-link.is-active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav-link.is-active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+
+    .updated-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .btn-print {
+      appearance: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* ==========================================================================
+       MAIN & RESEARCH SECTIONS
+       ========================================================================== */
+    main {
+      padding-top: 28px;
+      padding-bottom: 48px;
+    }
+
+    .research-section {
+      border-top: 2px solid var(--rule-strong);
+      padding-top: 18px;
+      margin-bottom: 56px;
+    }
+
+    .research-section:last-of-type {
+      margin-bottom: 32px;
+    }
+
+    .section-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-tag {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .section-tag .dot-amrt {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--amrt);
+      margin-right: 7px;
+      vertical-align: 0.5px;
+    }
+
+    .section-tag .dot-bbri {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--bbri);
+      margin-right: 7px;
+      vertical-align: 0.5px;
+    }
+
+    .section-tag .dot-both {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+      margin-right: 7px;
+      vertical-align: 0.5px;
+    }
+
+    .section-scope {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 8px 0;
+    }
+
+    .section-subhead {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 82ch;
+      margin: 0 0 22px 0;
+    }
+
+    /* ==========================================================================
+       EDITORIAL 4-COLUMN KPI RIBBON
+       ========================================================================== */
+    .kpi-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+      margin-bottom: 22px;
+      border-radius: 0;
+    }
+
+    .kpi-cell {
+      padding: 14px 18px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-val {
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .kpi-val.is-amrt { color: var(--amrt); }
+    .kpi-val.is-bbri { color: var(--bbri); }
+    .kpi-val.is-risk { color: var(--risk); }
+
+    .kpi-label {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       2-COLUMN EXHIBIT GRID & PANELS
+       ========================================================================== */
+    .exhibit-grid {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: stretch;
+    }
+
+    .exhibit-grid.cols-wide-left {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .exhibit-grid.cols-wide-right {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+
+    .exhibit {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .exhibit-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .exhibit-titles {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .exhibit-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .exhibit-title {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0 0 3px 0;
+    }
+
+    .exhibit-sub {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 1px;
+    }
+
+    .swatch-line {
+      display: inline-block;
+      width: 14px;
+      height: 0;
+      border-top: 2px solid var(--ink);
+    }
+
+    .swatch-line.dashed {
+      border-top-style: dashed;
+    }
+
+    .swatch-ring {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .swatch-dot.excluded {
+      background: var(--surface);
+      border: 1.5px dashed var(--muted);
+    }
+
+    /* Chart Container & SVG Styling */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .svg-ax {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 400;
+    }
+
+    .svg-ax-strong {
+      fill: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+
+    .svg-panel-lbl {
+      fill: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .svg-val {
+      fill: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .svg-val-muted {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .svg-zone-lbl {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .hover-col {
+      fill: transparent;
+      cursor: crosshair;
+      transition: fill 0.12s ease;
+    }
+
+    .hover-col:hover,
+    .hover-col.is-active {
+      fill: rgba(20, 23, 26, 0.045);
+    }
+
+    .hover-row {
+      cursor: pointer;
+    }
+
+    .hover-row .row-bg {
+      fill: transparent;
+      transition: fill 0.12s ease;
+    }
+
+    .hover-row:hover .row-bg,
+    .hover-row.is-active .row-bg {
+      fill: var(--surface-subtle);
+    }
+
+    .dot-interactive {
+      cursor: pointer;
+      transition: r 0.12s ease, stroke-width 0.12s ease;
+    }
+
+    /* ==========================================================================
+       SEGMENTED TOGGLE (EXHIBIT 3B)
+       ========================================================================== */
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 1px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--rule);
+    }
+
+    .seg-note {
+      align-self: center;
+      padding: 0 6px 0 4px;
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       BOOKTABS TABLE (EXHIBIT 3A)
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      border-radius: 0;
+    }
+
+    .booktabs thead th {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--ink);
+      text-align: right;
+    }
+
+    .booktabs thead th:first-child {
+      text-align: left;
+      padding-left: 8px;
+    }
+
+    .booktabs tbody td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      text-align: right;
+    }
+
+    .booktabs tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .booktabs tbody td:first-child {
+      text-align: left;
+      padding-left: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      width: 34%;
+    }
+
+    .tbl-val {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .tbl-val.is-amrt { color: var(--amrt); }
+    .tbl-val.is-bbri { color: var(--bbri); }
+    .tbl-val.is-risk { color: var(--risk); }
+
+    .tbl-basis {
+      display: block;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       DATA NOTES & SOURCE FOOTNOTE
+       ========================================================================== */
+    .footnote-box {
+      border-left: 2px solid var(--ink);
+      padding: 2px 0 2px 14px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .footnote-box.accent-amrt { border-left-color: var(--amrt); }
+    .footnote-box.accent-bbri { border-left-color: var(--bbri); }
+
+    .footnote-box strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .footnote-source {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       FLOATING INTERACTIVE TOOLTIP
+       ========================================================================== */
+    .chart-tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 8px 11px;
+      border-radius: var(--radius);
+      font-size: 11.5px;
+      line-height: 1.45;
+      max-width: 260px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-head {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: #DFDCD4;
+    }
+
+    .tt-row b {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .tt-note {
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: #C4C9CE;
+    }
+
+    /* ==========================================================================
+       CLOSING INSTITUTIONAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 2px solid var(--rule-strong);
+      background: var(--surface);
+      padding: 20px 0 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px 28px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .footer-provenance {
+      flex: 1 1 420px;
+    }
+
+    .footer-provenance strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 10.5px;
+      margin-right: 6px;
+    }
+
+    .footer-disclaimer {
+      flex: 1 1 320px;
+      text-align: right;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (1024px, 768px, 390px)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .exhibit-grid.cols-wide-left,
+      .exhibit-grid.cols-wide-right {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-ribbon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kpi-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .kpi-cell:nth-child(1),
+      .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .footer-disclaimer {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .brand-tickers {
+        display: inline;
+      }
+
+      .exhibit {
+        padding: 15px 14px 14px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .updated-meta {
+        display: none;
+      }
+
+      .brand {
+        font-size: 11px;
+        gap: 7px;
+      }
+
+      .kpi-cell {
+        padding: 12px 12px;
+      }
+
+      .booktabs thead th,
+      .booktabs tbody td {
+        padding: 10px 6px;
+      }
+
+      .booktabs tbody td:first-child {
+        width: 32%;
+        font-size: 12px;
+      }
+
+      .tbl-val {
+        font-size: 13.5px;
+      }
+
+      .seg-toggle {
+        width: 100%;
+      }
+
+      .seg-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 6px;
+        font-size: 10.5px;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT / PDF STYLESHEET — CRISP 3-PAGE LANDSCAPE PACK
+       ========================================================================== */
+    @page {
+      size: landscape;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #14171A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar,
+      .seg-toggle,
+      .chart-tooltip {
+        display: none !important;
+      }
+
+      main {
+        padding: 0 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        padding-inline: 0 !important;
+      }
+
+      .research-section {
+        margin-bottom: 0 !important;
+        padding-top: 10px !important;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .research-section:last-of-type {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .section-title {
+        font-size: 20pt !important;
+        margin-bottom: 4px !important;
+      }
+
+      .section-subhead {
+        font-size: 10pt !important;
+        margin-bottom: 12px !important;
+      }
+
+      .kpi-ribbon {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        margin-bottom: 14px !important;
+      }
+
+      .kpi-cell {
+        padding: 8px 12px !important;
+        border-bottom: none !important;
+        border-right: 1px solid var(--rule) !important;
+      }
+
+      .kpi-cell:last-child {
+        border-right: none !important;
+      }
+
+      .exhibit-grid.cols-wide-left {
+        grid-template-columns: 1.15fr 1fr !important;
+        gap: 14px !important;
+        margin-bottom: 12px !important;
+      }
+
+      .exhibit-grid.cols-wide-right {
+        grid-template-columns: 1fr 1.15fr !important;
+        gap: 14px !important;
+        margin-bottom: 12px !important;
+      }
+
+      .exhibit {
+        padding: 12px 14px 10px !important;
+        break-inside: avoid;
+      }
+
+      .footnote-box {
+        font-size: 8.5pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .site-footer {
+        margin-top: 14px;
+        padding: 10px 0 0 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY MINIMAL TOP BAR ==================== -->
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span>IDX Equity Research</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-tickers">AMRT &middot; BBRI</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Research sections">
+        <a href="#amrt" class="nav-link is-active" data-section="amrt">01 &middot; AMRT</a>
+        <a href="#bbri" class="nav-link" data-section="bbri">02 &middot; BBRI</a>
+        <a href="#snapshot" class="nav-link" data-section="snapshot">03 &middot; Side-by-Side</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="updated-meta">Updated 19 Dec 2026</span>
+        <button type="button" class="btn-print" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         SECTION 01: AMRT
+         ====================================================================== -->
+    <section id="amrt" class="research-section" aria-labelledby="amrt-heading">
+      <div class="section-meta">
+        <span class="section-tag"><span class="dot-amrt" aria-hidden="true"></span>Section 01 &middot; AMRT &middot; Retail &middot; IDR</span>
+        <span class="section-scope">Actuals FY2021&ndash;FY2025 &middot; 2026E&ndash;2030E model estimates</span>
+      </div>
+
+      <h1 id="amrt-heading" class="section-title">AMRT: can margins and DCF assumptions hold?</h1>
+      <p class="section-subhead">Revenue keeps growing, but EBIT margin has not regained its 2023 peak; most of the DCF value sits in the terminal assumption.</p>
+
+      <!-- Editorial 4-Column KPI Ribbon -->
+      <div class="kpi-ribbon" role="region" aria-label="AMRT key performance indicators">
+        <div class="kpi-cell">
+          <span class="kpi-val">10.53%</span>
+          <span class="kpi-label">Revenue CAGR (FY2021&ndash;2025)</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">15.36%</span>
+          <span class="kpi-label">Attributable net income CAGR (FY2021&ndash;2025)</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">76.8%</span>
+          <span class="kpi-label">Terminal value share of base DCF EV</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val is-amrt">+60.2%</span>
+          <span class="kpi-label">DCF base Rp2,106.59 vs. Rp1,315 anchor</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Exhibits -->
+      <div class="exhibit-grid cols-wide-left">
+        <!-- EXHIBIT 1A -->
+        <article class="exhibit">
+          <div class="exhibit-head">
+            <div class="exhibit-titles">
+              <div class="exhibit-kicker">Exhibit 1A</div>
+              <h2 class="exhibit-title">Revenue keeps rising, margin does not</h2>
+              <p class="exhibit-sub">EBIT margin % (top) and net revenue, IDR tn (bottom), FY2021A&ndash;2030E. Shaded zone = model estimates.</p>
+            </div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend-item"><span class="swatch" style="background: var(--amrt);"></span>Actual revenue</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--amrt-soft);"></span>Model est. revenue</span>
+            <span class="legend-item"><span class="swatch-line" style="border-top-color: var(--ink);"></span>EBIT margin (A)</span>
+            <span class="legend-item"><span class="swatch-line dashed" style="border-top-color: var(--muted);"></span>EBIT margin (E)</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="chart-1a" class="chart-svg" viewBox="0 0 640 310" role="img" aria-label="Stacked chart of AMRT EBIT margin and net revenue from 2021 actuals through 2030 model estimates"></svg>
+          </div>
+        </article>
+
+        <!-- EXHIBIT 1B -->
+        <article class="exhibit">
+          <div class="exhibit-head">
+            <div class="exhibit-titles">
+              <div class="exhibit-kicker">Exhibit 1B</div>
+              <h2 class="exhibit-title">Valuation sits above price, but bear case barely does</h2>
+              <p class="exhibit-sub">Implied value (Rp/share) vs. Rp1,315 primary price anchor (7 Sep 2026).</p>
+            </div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend-item"><span class="swatch" style="background: var(--amrt);"></span>DCF bull / base</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--amrt-mid);"></span>Blended / relative</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--amrt-soft);"></span>DCF bear</span>
+            <span class="legend-item"><span class="swatch-line dashed" style="border-top-color: var(--ink);"></span>Price Rp1,315</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="chart-1b" class="chart-svg" viewBox="0 0 560 310" role="img" aria-label="Horizontal bar chart comparing AMRT valuation methods against the Rp1,315 price anchor"></svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- Footnote -->
+      <div class="footnote-box accent-amrt">
+        <strong>Data notes.</strong> Price anchor Rp1,315 on 7 Sep 2026 (the model's primary price; a Rp1,300 snapshot from 15 Sep 2026 is stored but not shown). Upside is computed in SQL as value / price &minus; 1. 2026E&ndash;2030E are the model's assumptions, not company guidance. Terminal value is 76.8% of the base-case enterprise value (77.3% bull, 71.0% bear), so the valuation leans on the terminal assumption. Peer set behind the relative value includes non-pure minimarket players. The stale Rp1,933 model vintage is excluded and asserted absent.
+        <div class="footnote-source"><strong>Sources:</strong> AMRT FIXED model; db/amrt_bbri.sqlite; queries 01, 03, 04 &middot; see docs/sources.md</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 02: BBRI
+         ====================================================================== -->
+    <section id="bbri" class="research-section" aria-labelledby="bbri-heading">
+      <div class="section-meta">
+        <span class="section-tag"><span class="dot-bbri" aria-hidden="true"></span>Section 02 &middot; BBRI &middot; Bank &middot; IDR</span>
+        <span class="section-scope">Actuals FY2021&ndash;FY2025 &middot; no forecast model</span>
+      </div>
+
+      <h1 id="bbri-heading" class="section-title">BBRI: is credit quality paying for growth?</h1>
+      <p class="section-subhead">Loans grew 12.3% in FY2025, but gross NPL rose, coverage fell and cost of credit climbed, while attributable profit fell 5.5%.</p>
+
+      <!-- Editorial 4-Column KPI Ribbon -->
+      <div class="kpi-ribbon" role="region" aria-label="BBRI key performance indicators">
+        <div class="kpi-cell">
+          <span class="kpi-val">3.29%</span>
+          <span class="kpi-label">Gross NPL FY2025 (2.82% in 2022)</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val is-risk">165.1%</span>
+          <span class="kpi-label">NPL coverage FY2025 (291.5% in 2022)</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val is-risk">3.25%</span>
+          <span class="kpi-label">Cost of credit FY2025 (2.45% in 2023)</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">16.84%</span>
+          <span class="kpi-label">ROE bank-only FY2025 (18.25% in 2023)</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Exhibits -->
+      <div class="exhibit-grid cols-wide-left">
+        <!-- EXHIBIT 2A -->
+        <article class="exhibit">
+          <div class="exhibit-head">
+            <div class="exhibit-titles">
+              <div class="exhibit-kicker">Exhibit 2A</div>
+              <h2 class="exhibit-title">Credit risk is rising on every measure</h2>
+              <p class="exhibit-sub">Aligned panels: gross NPL % &amp; derived cost of credit % (top), and NPL coverage % (bottom), FY2021&ndash;2025.</p>
+            </div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend-item"><span class="swatch-line" style="border-top-color: var(--bbri);"></span>Gross NPL %</span>
+            <span class="legend-item"><span class="swatch-line" style="border-top-color: var(--risk);"></span>Cost of credit %</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--bbri-soft); opacity: 0.45; border: 1px solid var(--bbri);"></span>NPL coverage %</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="chart-2a" class="chart-svg" viewBox="0 0 640 310" role="img" aria-label="Aligned panels showing BBRI gross NPL, cost of credit, and NPL coverage from 2021 to 2025"></svg>
+          </div>
+        </article>
+
+        <!-- EXHIBIT 2B -->
+        <article class="exhibit">
+          <div class="exhibit-head">
+            <div class="exhibit-titles">
+              <div class="exhibit-kicker">Exhibit 2B</div>
+              <h2 class="exhibit-title">Growing balance sheet, shrinking profit</h2>
+              <p class="exhibit-sub">ROE bank-only % (top) alongside NII and attributable net income, IDR tn (bottom), FY2021&ndash;2025.</p>
+            </div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend-item"><span class="swatch-line" style="border-top-color: var(--risk);"></span>ROE bank-only %</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--bbri);"></span>NII (IDR tn)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--bbri-soft);"></span>Attributable net income</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="chart-2b" class="chart-svg" viewBox="0 0 560 310" role="img" aria-label="Aligned panels showing BBRI ROE bank-only percentage alongside NII and attributable net income from 2021 to 2025"></svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- Footnote -->
+      <div class="footnote-box accent-bbri">
+        <strong>Data notes.</strong> Bank-only ratios as printed in BRI Annual Report 2025 pp. 31&ndash;32; consolidated statutory figures from pp. 26&ndash;29; 2024 comparatives restated. Cost of credit is derived (provision expense / average gross loans) and is not a printed ratio; 2021 has no prior year, so it is blank. Strengths alongside the risks: CAR 21.06% (from 25.28% in 2021) and CASA 70.89%. No H1-2026 media numbers are shown.
+        <div class="footnote-source"><strong>Sources:</strong> BBRI Annual Report 2025; db/amrt_bbri.sqlite; queries 05, 06 &middot; see docs/metric-bases.md</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03: SIDE-BY-SIDE SNAPSHOT
+         ====================================================================== -->
+    <section id="snapshot" class="research-section" aria-labelledby="snapshot-heading">
+      <div class="section-meta">
+        <span class="section-tag"><span class="dot-both" aria-hidden="true"></span>Section 03 &middot; AMRT &amp; BBRI &middot; Side by Side &middot; IDR</span>
+        <span class="section-scope">FY2025 actuals &middot; prices 7&ndash;22 Sep 2026</span>
+      </div>
+
+      <h1 id="snapshot-heading" class="section-title">Snapshot: a consumer compounder and a bank, side by side</h1>
+      <p class="section-subhead">Same country, same currency, different engines: AMRT grows profit with retail margins, BBRI grows loans while profit and asset quality weaken.</p>
+
+      <!-- 2-Column Exhibits -->
+      <div class="exhibit-grid cols-wide-right">
+        <!-- EXHIBIT 3A: BOOKTABS TABLE -->
+        <article class="exhibit">
+          <div class="exhibit-head">
+            <div class="exhibit-titles">
+              <div class="exhibit-kicker">Exhibit 3A</div>
+              <h2 class="exhibit-title">Four metrics, two bases, never blended</h2>
+              <p class="exhibit-sub">FY2025 actuals. Each figure carries its exact unit and accounting basis directly underneath.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="booktabs" aria-label="FY2025 side-by-side comparison of AMRT and BBRI">
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">AMRT</th>
+                  <th scope="col">BBRI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Top-line growth</td>
+                  <td>
+                    <span class="tbl-val">+7.2%</span>
+                    <span class="tbl-basis">Revenue, consolidated</span>
+                  </td>
+                  <td>
+                    <span class="tbl-val">+12.3%</span>
+                    <span class="tbl-basis">Gross loans, consol. &middot; NII +5.5%</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Attributable net income growth</td>
+                  <td>
+                    <span class="tbl-val">+8.35%</span>
+                    <span class="tbl-basis">Consolidated YoY</span>
+                  </td>
+                  <td>
+                    <span class="tbl-val is-risk">&minus;5.49%</span>
+                    <span class="tbl-basis">Consolidated YoY</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Return on equity (ROE)</td>
+                  <td>
+                    <span class="tbl-val">17.60%</span>
+                    <span class="tbl-basis">Net income / total equity incl. NCI</span>
+                  </td>
+                  <td>
+                    <span class="tbl-val">16.84%</span>
+                    <span class="tbl-basis">Bank-only, as reported</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Implied upside vs. price</td>
+                  <td>
+                    <span class="tbl-val is-amrt">+60.2%</span>
+                    <span class="tbl-basis">DCF base Rp2,107 vs. Rp1,315</span>
+                  </td>
+                  <td>
+                    <span class="tbl-val is-bbri">+27.5%</span>
+                    <span class="tbl-basis">12m target median Rp4,055 vs. Rp3,180</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- EXHIBIT 3B: ESTIMATES DOT PLOT WITH VIEW TOGGLE -->
+        <article class="exhibit">
+          <div class="exhibit-head">
+            <div class="exhibit-titles">
+              <div class="exhibit-kicker">Exhibit 3B</div>
+              <h2 class="exhibit-title">Where the price sits among the estimates</h2>
+              <p class="exhibit-sub">Hollow ring = current price anchor; filled dots = estimates; excluded calls shown outlined/muted.</p>
+            </div>
+            <div class="seg-toggle" role="group" aria-label="Estimate scale view">
+              <button type="button" class="seg-btn" data-view="pct" aria-pressed="true">% vs. Price (Comparable)</button>
+              <button type="button" class="seg-btn" data-view="rp" aria-pressed="false">Rp / Share (Dedicated)</button>
+              <span class="seg-note" aria-hidden="true">switch in interactive view</span>
+            </div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend-item"><span class="swatch-ring"></span>Price anchor</span>
+            <span class="legend-item"><span class="swatch-dot" style="background: var(--amrt);"></span>AMRT model</span>
+            <span class="legend-item"><span class="swatch-dot" style="background: var(--bbri);"></span>BBRI 12m fundamental</span>
+            <span class="legend-item"><span class="swatch-dot excluded"></span>Excluded call</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="chart-3b" class="chart-svg" viewBox="0 0 640 272" role="img" aria-label="Dot plot comparing AMRT model valuations and BBRI broker targets against current prices"></svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- Footnote -->
+      <div class="footnote-box">
+        <strong>Data notes.</strong> Prices as of 7&ndash;22 Sep 2026: AMRT Rp1,315 (7 Sep), BBRI Rp3,180 (22 Sep, secondary snapshot, not an audited price). BBRI targets are media-reported secondary data (10 calls); the 12m fundamental median is Rp4,055 from 8 calls spanning Rp3,659&ndash;4,900 (+15.1% to +54.1%); JPMorgan's Rp3,400 has a Jun-2027 horizon and the Bareksa call is technical, so neither is in that median. AMRT ROE uses total equity including NCI (17.60%); BBRI ROE is the bank-only reported ratio (16.84%). Nothing here is a recommendation.
+        <div class="footnote-source"><strong>Sources:</strong> db/amrt_bbri.sqlite; queries 03, 07, 08; BBRI targets CSV &middot; see docs/metric-bases.md</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CLOSING FOOTER ==================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-provenance">
+        <strong>Provenance Index:</strong>
+        db/amrt_bbri.sqlite &middot; AMRT FIXED model &middot; BBRI Annual Report 2025 &middot; docs/sources.md &middot; docs/metric-bases.md
+      </div>
+      <div class="footer-disclaimer">
+        For analytical review only. Nothing in this dossier constitutes investment advice or a recommendation.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Interactive Tooltip -->
+  <div id="tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const tooltip = document.getElementById("tooltip");
+
+      /* ----------------------------------------------------------------------
+         SVG & TOOLTIP HELPERS
+         ---------------------------------------------------------------------- */
+      function el(tag, attrs, textContent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            node.setAttribute(k, String(v));
+          }
+        }
+        if (textContent !== undefined) {
+          node.textContent = textContent;
+        }
+        return node;
+      }
+
+      function showTooltip(evt, html) {
+        tooltip.innerHTML = html;
+        tooltip.classList.add("is-visible");
+        moveTooltip(evt);
+      }
+
+      function moveTooltip(evt) {
+        const pad = 14;
+        const rect = tooltip.getBoundingClientRect();
+        let x = evt.clientX + pad;
+        let y = evt.clientY - rect.height - pad;
+
+        if (x + rect.width > window.innerWidth - 10) {
+          x = evt.clientX - rect.width - pad;
+        }
+        if (x < 10) x = 10;
+        if (y < 10) {
+          y = evt.clientY + pad;
+        }
+        tooltip.style.left = x + "px";
+        tooltip.style.top = y + "px";
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove("is-visible");
+      }
+
+      /* ----------------------------------------------------------------------
+         EXHIBIT 1A: AMRT EBIT MARGIN (TOP) & NET REVENUE (BOTTOM)
+         ---------------------------------------------------------------------- */
+      function renderChart1A() {
+        const svg = document.getElementById("chart-1a");
+        svg.innerHTML = "";
+
+        const data = [
+          { yr: "2021", rev: 84.9,  ebit: 3.28, est: false },
+          { yr: "2022", rev: 96.9,  ebit: 3.89, est: false },
+          { yr: "2023", rev: 106.9, ebit: 4.14, est: false },
+          { yr: "2024", rev: 118.1, ebit: 3.45, est: false },
+          { yr: "2025", rev: 126.7, ebit: 3.60, est: false },
+          { yr: "2026E", rev: 136.1, ebit: 3.60, est: true },
+          { yr: "2027E", rev: 145.8, ebit: 3.70, est: true },
+          { yr: "2028E", rev: 155.3, ebit: 3.80, est: true },
+          { yr: "2029E", rev: 164.6, ebit: 3.90, est: true },
+          { yr: "2030E", rev: 173.6, ebit: 4.00, est: true }
+        ];
+
+        const left = 42, right = 626;
+        const plotW = right - left;
+        const step = plotW / data.length;
+        const xCenter = (i) => left + step * i + step / 2;
+
+        // Top panel: EBIT margin % (3.0 to 4.3)
+        const topY0 = 26, topY1 = 112;
+        const yEbit = (v) => topY1 - ((v - 3.0) / (4.3 - 3.0)) * (topY1 - topY0);
+
+        // Bottom panel: Net Revenue IDR tn (0 to 190)
+        const botY0 = 148, botY1 = 282;
+        const yRev = (v) => botY1 - (v / 190) * (botY1 - botY0);
+
+        // Forecast zone shading (2026E-2030E)
+        const estStartX = left + step * 5;
+        svg.appendChild(el("rect", {
+          x: estStartX, y: 12, width: right - estStartX, height: botY1 - 12,
+          fill: "var(--surface-subtle)"
+        }));
+        svg.appendChild(el("line", {
+          x1: estStartX, y1: 12, x2: estStartX, y2: botY1,
+          stroke: "var(--rule)", "stroke-width": 1, "stroke-dasharray": "3 3"
+        }));
+        svg.appendChild(el("text", {
+          x: estStartX + (right - estStartX) / 2, y: 23,
+          "text-anchor": "middle", class: "svg-zone-lbl"
+        }, "MODEL EST."));
+
+        // Top panel gridlines & labels
+        svg.appendChild(el("text", { x: left, y: 18, class: "svg-panel-lbl" }, "EBIT margin (%)"));
+        [3.0, 3.6, 4.2].forEach((tick) => {
+          const y = yEbit(tick);
+          svg.appendChild(el("line", {
+            x1: left, y1: y, x2: right, y2: y,
+            stroke: tick === 3.0 ? "var(--rule)" : "#ECE9E2", "stroke-width": 1
+          }));
+          svg.appendChild(el("text", {
+            x: left - 6, y: y + 3.5, "text-anchor": "end", class: "svg-ax"
+          }, tick.toFixed(1)));
+        });
+
+        // Bottom panel gridlines & labels
+        svg.appendChild(el("text", { x: left, y: 138, class: "svg-panel-lbl" }, "Net revenue (IDR tn)"));
+        [0, 50, 100, 150].forEach((tick) => {
+          const y = yRev(tick);
+          svg.appendChild(el("line", {
+            x1: left, y1: y, x2: right, y2: y,
+            stroke: tick === 0 ? "var(--ink)" : "#ECE9E2", "stroke-width": tick === 0 ? 1.2 : 1
+          }));
+          svg.appendChild(el("text", {
+            x: left - 6, y: y + 3.5, "text-anchor": "end", class: "svg-ax"
+          }, String(tick)));
+        });
+
+        // Revenue bars
+        const barW = Math.min(32, step * 0.56);
+        data.forEach((d, i) => {
+          const cx = xCenter(i);
+          const y = yRev(d.rev);
+          svg.appendChild(el("rect", {
+            x: cx - barW / 2, y: y, width: barW, height: botY1 - y,
+            fill: d.est ? "var(--amrt-soft)" : "var(--amrt)",
+            rx: 1
+          }));
+          // X-axis year labels
+          svg.appendChild(el("text", {
+            x: cx, y: 299, "text-anchor": "middle",
+            class: d.est ? "svg-ax" : "svg-ax-strong"
+          }, d.yr));
+        });
+
+        // Direct revenue labels (2021, 2025, 2030E)
+        [0, 4, 9].forEach((idx) => {
+          const d = data[idx];
+          svg.appendChild(el("text", {
+            x: xCenter(idx), y: yRev(d.rev) - 6, "text-anchor": "middle", class: "svg-val"
+          }, d.rev.toFixed(1)));
+        });
+
+        // EBIT margin polylines (actual solid, estimate dashed)
+        const actPts = data.slice(0, 5).map((d, i) => `${xCenter(i)},${yEbit(d.ebit)}`).join(" ");
+        const estPts = data.slice(4).map((d, i) => `${xCenter(i + 4)},${yEbit(d.ebit)}`).join(" ");
+
+        svg.appendChild(el("polyline", {
+          fill: "none", stroke: "var(--ink)", "stroke-width": 2.2, points: actPts
+        }));
+        svg.appendChild(el("polyline", {
+          fill: "none", stroke: "var(--muted)", "stroke-width": 2, "stroke-dasharray": "4 3", points: estPts
+        }));
+
+        // EBIT margin points
+        data.forEach((d, i) => {
+          svg.appendChild(el("circle", {
+            cx: xCenter(i), cy: yEbit(d.ebit), r: 3,
+            fill: d.est ? "var(--surface)" : "var(--ink)",
+            stroke: d.est ? "var(--muted)" : "var(--ink)",
+            "stroke-width": 1.6
+          }));
+        });
+
+        // Direct non-overlapping EBIT labels: 2023 (4.14%), 2024 (3.45%), 2025 (3.60%), 2030E (4.00%)
+        const ebitLabels = [
+          { idx: 2, dy: -9,  txt: "4.14%" },
+          { idx: 3, dy: 15,  txt: "3.45%" },
+          { idx: 4, dy: -10, txt: "3.60%" },
+          { idx: 9, dy: -9,  txt: "4.00%" }
+        ];
+        ebitLabels.forEach((lbl) => {
+          const d = data[lbl.idx];
+          svg.appendChild(el("text", {
+            x: xCenter(lbl.idx), y: yEbit(d.ebit) + lbl.dy,
+            "text-anchor": "middle", class: "svg-val"
+          }, lbl.txt));
+        });
+
+        // Interactive hover columns
+        data.forEach((d, i) => {
+          const col = el("rect", {
+            x: left + step * i, y: 12, width: step, height: botY1 - 12,
+            class: "hover-col", tabindex: "0",
+            "aria-label": `${d.yr}: Revenue ${d.rev.toFixed(1)} IDR tn, EBIT margin ${d.ebit.toFixed(2)}%`
+          });
+          const html = `
+            <div class="tt-head">AMRT &middot; ${d.yr} ${d.est ? "(Model Est.)" : "(Actual)"}</div>
+            <div class="tt-row"><span>Net Revenue</span><b>IDR ${d.rev.toFixed(1)} tn</b></div>
+            <div class="tt-row"><span>EBIT Margin</span><b>${d.ebit.toFixed(2)}%</b></div>
+          `;
+          col.addEventListener("mouseenter", (e) => showTooltip(e, html));
+          col.addEventListener("mousemove", moveTooltip);
+          col.addEventListener("mouseleave", hideTooltip);
+          col.addEventListener("focus", (e) => {
+            const r = col.getBoundingClientRect();
+            showTooltip({ clientX: r.left + r.width / 2, clientY: r.top + 30 }, html);
+          });
+          col.addEventListener("blur", hideTooltip);
+          svg.appendChild(col);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         EXHIBIT 1B: AMRT VALUATION METHODS VS. PRICE ANCHOR
+         ---------------------------------------------------------------------- */
+      function renderChart1B() {
+        const svg = document.getElementById("chart-1b");
+        svg.innerHTML = "";
+
+        const price = 1315;
+        const methods = [
+          { name: "DCF bull",     val: 2249, upside: "+71.0%", color: "var(--amrt)" },
+          { name: "DCF base",     val: 2107, upside: "+60.2%", color: "var(--amrt)" },
+          { name: "50/50 target", val: 1998, upside: "+51.9%", color: "var(--amrt-mid)" },
+          { name: "Relative",     val: 1889, upside: "+43.7%", color: "var(--amrt-mid)" },
+          { name: "DCF bear",     val: 1404, upside: "+6.8%",  color: "var(--amrt-soft)" }
+        ];
+
+        const left = 96, right = 452; // Ample right margin (108px) for Rp + % upside
+        const maxVal = 2400;
+        const xScale = (v) => left + (v / maxVal) * (right - left);
+
+        const topY = 34, botY = 276;
+        const rowH = (botY - topY) / methods.length;
+
+        // Vertical gridlines
+        [0, 600, 1200, 1800, 2400].forEach((tick) => {
+          const x = xScale(tick);
+          svg.appendChild(el("line", {
+            x1: x, y1: topY - 4, x2: x, y2: botY,
+            stroke: tick === 0 ? "var(--ink)" : "#ECE9E2",
+            "stroke-width": tick === 0 ? 1.2 : 1
+          }));
+          svg.appendChild(el("text", {
+            x: x, y: botY + 18, "text-anchor": "middle", class: "svg-ax"
+          }, tick.toLocaleString("en-US")));
+        });
+
+        svg.appendChild(el("text", {
+          x: right, y: botY + 32, "text-anchor": "end", class: "svg-ax"
+        }, "Rp / share"));
+
+        // Bars & interactive rows
+        methods.forEach((m, i) => {
+          const cy = topY + i * rowH + rowH / 2;
+          const barH = 22;
+          const g = el("g", {
+            class: "hover-row", tabindex: "0",
+            "aria-label": `${m.name}: Rp ${m.val.toLocaleString("en-US")} (${m.upside} vs price)`
+          });
+
+          g.appendChild(el("rect", {
+            x: 4, y: topY + i * rowH + 2, width: 552, height: rowH - 4,
+            class: "row-bg", rx: 2
+          }));
+
+          g.appendChild(el("text", {
+            x: left - 10, y: cy + 4, "text-anchor": "end", class: "svg-ax-strong"
+          }, m.name));
+
+          const barW = xScale(m.val) - left;
+          g.appendChild(el("rect", {
+            x: left, y: cy - barH / 2, width: barW, height: barH,
+            fill: m.color, rx: 1
+          }));
+
+          // Value + upside printed cleanly at right end
+          g.appendChild(el("text", {
+            x: left + barW + 8, y: cy + 4, class: "svg-val"
+          }, m.val.toLocaleString("en-US")));
+
+          g.appendChild(el("text", {
+            x: left + barW + 46, y: cy + 4, class: "svg-val-muted"
+          }, `(${m.upside})`));
+
+          const html = `
+            <div class="tt-head">AMRT &middot; ${m.name}</div>
+            <div class="tt-row"><span>Implied Value</span><b>Rp ${m.val.toLocaleString("en-US")}</b></div>
+            <div class="tt-row"><span>Implied Upside</span><b>${m.upside}</b></div>
+            <div class="tt-note">SQL formula: ${m.val.toLocaleString("en-US")} / 1,315 &minus; 1</div>
+          `;
+          g.addEventListener("mouseenter", (e) => showTooltip(e, html));
+          g.addEventListener("mousemove", moveTooltip);
+          g.addEventListener("mouseleave", hideTooltip);
+          g.addEventListener("focus", () => {
+            const r = g.getBoundingClientRect();
+            showTooltip({ clientX: r.left + r.width / 2, clientY: r.top }, html);
+          });
+          g.addEventListener("blur", hideTooltip);
+
+          svg.appendChild(g);
+        });
+
+        // Vertical dashed price anchor line on top
+        const px = xScale(price);
+        svg.appendChild(el("line", {
+          x1: px, y1: topY - 8, x2: px, y2: botY,
+          stroke: "var(--ink)", "stroke-width": 1.6, "stroke-dasharray": "4 3"
+        }));
+        svg.appendChild(el("text", {
+          x: px, y: topY - 14, "text-anchor": "middle", class: "svg-val"
+        }, "Price Rp1,315"));
+      }
+
+      /* ----------------------------------------------------------------------
+         EXHIBIT 2A: BBRI CREDIT RISK (STACKED PANELS — NO DUAL AXIS)
+         ---------------------------------------------------------------------- */
+      function renderChart2A() {
+        const svg = document.getElementById("chart-2a");
+        svg.innerHTML = "";
+
+        const data = [
+          { yr: "2021", npl: 3.08, coc: null, cov: 278.1 },
+          { yr: "2022", npl: 2.82, coc: 2.51, cov: 291.5 },
+          { yr: "2023", npl: 3.12, coc: 2.45, cov: 215.2 },
+          { yr: "2024", npl: 2.94, coc: 3.19, cov: 199.4 },
+          { yr: "2025", npl: 3.29, coc: 3.25, cov: 165.1 }
+        ];
+
+        const left = 48, right = 602;
+        const step = (right - left) / (data.length - 1);
+        const xPos = (i) => left + i * step;
+
+        // Top panel: 2.0% - 3.6%
+        const tY0 = 26, tY1 = 128;
+        const yRate = (v) => tY1 - ((v - 2.0) / (3.6 - 2.0)) * (tY1 - tY0);
+
+        // Bottom panel: NPL Coverage 140% - 310%
+        const bY0 = 166, bY1 = 280;
+        const yCov = (v) => bY1 - ((v - 140) / (310 - 140)) * (bY1 - bY0);
+
+        // Top panel grid
+        svg.appendChild(el("text", { x: left, y: 17, class: "svg-panel-lbl" }, "Gross NPL & Cost of credit (%)"));
+        [2.0, 2.5, 3.0, 3.5].forEach((tick) => {
+          const y = yRate(tick);
+          svg.appendChild(el("line", {
+            x1: left, y1: y, x2: right, y2: y,
+            stroke: tick === 2.0 ? "var(--rule)" : "#ECE9E2", "stroke-width": 1
+          }));
+          svg.appendChild(el("text", {
+            x: left - 7, y: y + 3.5, "text-anchor": "end", class: "svg-ax"
+          }, tick.toFixed(1) + "%"));
+        });
+
+        // Bottom panel grid
+        svg.appendChild(el("text", { x: left, y: 155, class: "svg-panel-lbl" }, "NPL coverage (%)"));
+        [150, 225, 300].forEach((tick) => {
+          const y = yCov(tick);
+          svg.appendChild(el("line", {
+            x1: left, y1: y, x2: right, y2: y,
+            stroke: "#ECE9E2", "stroke-width": 1
+          }));
+          svg.appendChild(el("text", {
+            x: left - 7, y: y + 3.5, "text-anchor": "end", class: "svg-ax"
+          }, tick + "%"));
+        });
+        svg.appendChild(el("line", {
+          x1: left, y1: bY1, x2: right, y2: bY1,
+          stroke: "var(--ink)", "stroke-width": 1.2
+        }));
+
+        // Coverage area + line
+        const covPoints = data.map((d, i) => `${xPos(i)},${yCov(d.cov)}`);
+        const areaPath = `M ${xPos(0)},${bY1} L ${covPoints.join(" L ")} L ${xPos(data.length - 1)},${bY1} Z`;
+        svg.appendChild(el("path", {
+          d: areaPath, fill: "var(--bbri-soft)", "fill-opacity": 0.16
+        }));
+        svg.appendChild(el("polyline", {
+          fill: "none", stroke: "var(--bbri)", "stroke-width": 2.2, points: covPoints.join(" ")
+        }));
+
+        // Gross NPL line
+        const nplPts = data.map((d, i) => `${xPos(i)},${yRate(d.npl)}`).join(" ");
+        svg.appendChild(el("polyline", {
+          fill: "none", stroke: "var(--bbri)", "stroke-width": 2.3, points: nplPts
+        }));
+
+        // Cost of credit line (2022-2025)
+        const cocPts = data.slice(1).map((d, i) => `${xPos(i + 1)},${yRate(d.coc)}`).join(" ");
+        svg.appendChild(el("polyline", {
+          fill: "none", stroke: "var(--risk)", "stroke-width": 2.3, points: cocPts
+        }));
+
+        // Markers & X-axis labels
+        data.forEach((d, i) => {
+          const x = xPos(i);
+          svg.appendChild(el("circle", { cx: x, cy: yRate(d.npl), r: 3.3, fill: "var(--bbri)" }));
+          if (d.coc !== null) {
+            svg.appendChild(el("circle", { cx: x, cy: yRate(d.coc), r: 3.3, fill: "var(--risk)" }));
+          }
+          svg.appendChild(el("circle", { cx: x, cy: yCov(d.cov), r: 3.3, fill: "var(--bbri)" }));
+
+          svg.appendChild(el("text", {
+            x: x, y: 299, "text-anchor": "middle", class: "svg-ax-strong"
+          }, d.yr));
+        });
+
+        // Staggered non-overlapping direct labels
+        // 2022 Gross NPL (2.82%)
+        svg.appendChild(el("text", {
+          x: xPos(1), y: yRate(2.82) - 9, "text-anchor": "middle", class: "svg-val", fill: "var(--bbri)"
+        }, "2.82%"));
+        // 2023 Cost of credit (2.45%)
+        svg.appendChild(el("text", {
+          x: xPos(2), y: yRate(2.45) + 15, "text-anchor": "middle", class: "svg-val", fill: "var(--risk)"
+        }, "2.45%"));
+        // 2025 Gross NPL (3.29%) slightly above
+        svg.appendChild(el("text", {
+          x: xPos(4) + 6, y: yRate(3.29) - 9, "text-anchor": "end", class: "svg-val", fill: "var(--bbri)"
+        }, "3.29%"));
+        // 2025 Cost of credit (3.25%) cleanly below
+        svg.appendChild(el("text", {
+          x: xPos(4) + 6, y: yRate(3.25) + 16, "text-anchor": "end", class: "svg-val", fill: "var(--risk)"
+        }, "3.25%"));
+
+        // Coverage labels: 2022 (291.5%) and 2025 (165.1%)
+        svg.appendChild(el("text", {
+          x: xPos(1), y: yCov(291.5) - 9, "text-anchor": "middle", class: "svg-val"
+        }, "291.5%"));
+        svg.appendChild(el("text", {
+          x: xPos(4) + 4, y: yCov(165.1) - 10, "text-anchor": "end", class: "svg-val", fill: "var(--risk)"
+        }, "165.1%"));
+
+        // Interactive hover columns
+        const colW = step;
+        data.forEach((d, i) => {
+          const xStart = Math.max(left - 20, xPos(i) - colW / 2);
+          const w = (i === 0 || i === data.length - 1) ? colW / 2 + 20 : colW;
+          const col = el("rect", {
+            x: xStart, y: 12, width: w, height: bY1 - 12,
+            class: "hover-col", tabindex: "0",
+            "aria-label": `${d.yr}: Gross NPL ${d.npl}%, Cost of credit ${d.coc !== null ? d.coc + "%" : "n/a"}, Coverage ${d.cov}%`
+          });
+          const html = `
+            <div class="tt-head">BBRI Credit Quality &middot; FY${d.yr}</div>
+            <div class="tt-row"><span>Gross NPL</span><b>${d.npl.toFixed(2)}%</b></div>
+            <div class="tt-row"><span>Cost of Credit</span><b>${d.coc !== null ? d.coc.toFixed(2) + "%" : "n/a (no prior yr)"}</b></div>
+            <div class="tt-row"><span>NPL Coverage</span><b>${d.cov.toFixed(1)}%</b></div>
+          `;
+          col.addEventListener("mouseenter", (e) => showTooltip(e, html));
+          col.addEventListener("mousemove", moveTooltip);
+          col.addEventListener("mouseleave", hideTooltip);
+          col.addEventListener("focus", () => {
+            const r = col.getBoundingClientRect();
+            showTooltip({ clientX: r.left + r.width / 2, clientY: r.top + 30 }, html);
+          });
+          col.addEventListener("blur", hideTooltip);
+          svg.appendChild(col);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         EXHIBIT 2B: BBRI ROE (TOP) & NII / NET INCOME (BOTTOM)
+         ---------------------------------------------------------------------- */
+      function renderChart2B() {
+        const svg = document.getElementById("chart-2b");
+        svg.innerHTML = "";
+
+        const data = [
+          { yr: "2021", roe: 14.09, nii: 114.1, ni: 31.1 },
+          { yr: "2022", roe: 16.76, nii: 124.5, ni: 51.2 },
+          { yr: "2023", roe: 18.25, nii: 135.2, ni: 60.1 },
+          { yr: "2024", roe: 18.40, nii: 142.7, ni: 60.0 },
+          { yr: "2025", roe: 16.84, nii: 150.5, ni: 56.7 }
+        ];
+
+        const left = 46, right = 544;
+        const step = (right - left) / data.length;
+        const xCenter = (i) => left + step * i + step / 2;
+
+        // Top strip: ROE 13% - 20%
+        const tY0 = 26, tY1 = 104;
+        const yRoe = (v) => tY1 - ((v - 13) / (20 - 13)) * (tY1 - tY0);
+
+        // Bottom panel: IDR tn 0 - 165
+        const bY0 = 144, bY1 = 280;
+        const yVal = (v) => bY1 - (v / 165) * (bY1 - bY0);
+
+        // Top panel grid
+        svg.appendChild(el("text", { x: left, y: 17, class: "svg-panel-lbl" }, "ROE bank-only (%)"));
+        [14, 17, 20].forEach((tick) => {
+          const y = yRoe(tick);
+          svg.appendChild(el("line", {
+            x1: left, y1: y, x2: right, y2: y,
+            stroke: tick === 14 ? "var(--rule)" : "#ECE9E2", "stroke-width": 1
+          }));
+          svg.appendChild(el("text", {
+            x: left - 7, y: y + 3.5, "text-anchor": "end", class: "svg-ax"
+          }, tick + "%"));
+        });
+
+        // Bottom panel grid
+        svg.appendChild(el("text", { x: left, y: 133, class: "svg-panel-lbl" }, "NII & Attributable net income (IDR tn)"));
+        [0, 50, 100, 150].forEach((tick) => {
+          const y = yVal(tick);
+          svg.appendChild(el("line", {
+            x1: left, y1: y, x2: right, y2: y,
+            stroke: tick === 0 ? "var(--ink)" : "#ECE9E2", "stroke-width": tick === 0 ? 1.2 : 1
+          }));
+          svg.appendChild(el("text", {
+            x: left - 7, y: y + 3.5, "text-anchor": "end", class: "svg-ax"
+          }, String(tick)));
+        });
+
+        // Grouped columns
+        const barW = 24, gap = 4;
+        data.forEach((d, i) => {
+          const cx = xCenter(i);
+          const yNii = yVal(d.nii);
+          const yNi = yVal(d.ni);
+
+          svg.appendChild(el("rect", {
+            x: cx - barW - gap / 2, y: yNii, width: barW, height: bY1 - yNii,
+            fill: "var(--bbri)", rx: 1
+          }));
+          svg.appendChild(el("rect", {
+            x: cx + gap / 2, y: yNi, width: barW, height: bY1 - yNi,
+            fill: "var(--bbri-soft)", rx: 1
+          }));
+
+          svg.appendChild(el("text", {
+            x: cx, y: 299, "text-anchor": "middle", class: "svg-ax-strong"
+          }, d.yr));
+        });
+
+        // Direct 2025 bar labels
+        const last = data[4];
+        svg.appendChild(el("text", {
+          x: xCenter(4) - barW / 2 - gap / 2, y: yVal(last.nii) - 6,
+          "text-anchor": "middle", class: "svg-val"
+        }, last.nii.toFixed(1)));
+        svg.appendChild(el("text", {
+          x: xCenter(4) + barW / 2 + gap / 2, y: yVal(last.ni) - 6,
+          "text-anchor": "middle", class: "svg-val"
+        }, last.ni.toFixed(1)));
+
+        // ROE line
+        const roePts = data.map((d, i) => `${xCenter(i)},${yRoe(d.roe)}`).join(" ");
+        svg.appendChild(el("polyline", {
+          fill: "none", stroke: "var(--risk)", "stroke-width": 2.2, points: roePts
+        }));
+        data.forEach((d, i) => {
+          svg.appendChild(el("circle", { cx: xCenter(i), cy: yRoe(d.roe), r: 3.3, fill: "var(--risk)" }));
+        });
+
+        // ROE direct labels: 2021 (14.09%), 2024 (18.40%), 2025 (16.84%)
+        svg.appendChild(el("text", {
+          x: xCenter(0), y: yRoe(14.09) - 9, "text-anchor": "middle", class: "svg-val", fill: "var(--risk)"
+        }, "14.09%"));
+        svg.appendChild(el("text", {
+          x: xCenter(3), y: yRoe(18.40) - 9, "text-anchor": "middle", class: "svg-val", fill: "var(--risk)"
+        }, "18.40%"));
+        svg.appendChild(el("text", {
+          x: xCenter(4), y: yRoe(16.84) + 15, "text-anchor": "middle", class: "svg-val", fill: "var(--risk)"
+        }, "16.84%"));
+
+        // Interactive hover columns
+        data.forEach((d, i) => {
+          const col = el("rect", {
+            x: left + step * i, y: 12, width: step, height: bY1 - 12,
+            class: "hover-col", tabindex: "0",
+            "aria-label": `${d.yr}: NII ${d.nii} tn, Net Income ${d.ni} tn, ROE ${d.roe}%`
+          });
+          const html = `
+            <div class="tt-head">BBRI Earnings &middot; FY${d.yr}</div>
+            <div class="tt-row"><span>Net Interest Income</span><b>IDR ${d.nii.toFixed(1)} tn</b></div>
+            <div class="tt-row"><span>Attributable Net Income</span><b>IDR ${d.ni.toFixed(1)} tn</b></div>
+            <div class="tt-row"><span>ROE (Bank-only)</span><b>${d.roe.toFixed(2)}%</b></div>
+          `;
+          col.addEventListener("mouseenter", (e) => showTooltip(e, html));
+          col.addEventListener("mousemove", moveTooltip);
+          col.addEventListener("mouseleave", hideTooltip);
+          col.addEventListener("focus", () => {
+            const r = col.getBoundingClientRect();
+            showTooltip({ clientX: r.left + r.width / 2, clientY: r.top + 30 }, html);
+          });
+          col.addEventListener("blur", hideTooltip);
+          svg.appendChild(col);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         EXHIBIT 3B: ESTIMATES DOT PLOT (DUAL VIEW: % VS PRICE & RP/SHARE)
+         ---------------------------------------------------------------------- */
+      const estimatesData = {
+        amrt: {
+          price: 1315,
+          anchorNote: "Primary price anchor (7 Sep 2026)",
+          points: [
+            { label: "DCF Bear",     rp: 1404, pct: 6.8,  fill: "var(--amrt-soft)", excl: false, note: "Included in model range" },
+            { label: "Relative",     rp: 1889, pct: 43.7, fill: "var(--amrt-mid)",  excl: false, note: "Peer multiple valuation" },
+            { label: "50/50 Target", rp: 1998, pct: 51.9, fill: "var(--amrt-mid)",  excl: false, note: "50% DCF base / 50% Relative" },
+            { label: "DCF Base",     rp: 2107, pct: 60.2, fill: "var(--amrt)",      excl: false, key: true, note: "Primary model base case" },
+            { label: "DCF Bull",     rp: 2249, pct: 71.0, fill: "var(--amrt)",      excl: false, note: "Model bull case" }
+          ]
+        },
+        bbri: {
+          price: 3180,
+          medianRp: 4055,
+          medianPct: 27.5,
+          anchorNote: "Secondary price snapshot (22 Sep 2026)",
+          points: [
+            { label: "JPMorgan (Jun-27)",  rp: 3400, pct: 6.9,  fill: "none", excl: true, note: "Excluded from 12m median (Jun-2027 horizon)" },
+            { label: "Bareksa (Technical)", rp: 3550, pct: 11.6, fill: "none", excl: true, note: "Excluded from 12m median (technical call)" },
+            { label: "Broker Target #1",   rp: 3659, pct: 15.1, fill: "var(--bbri-soft)", excl: false, note: "Included in 12m fundamental median (8 calls)" },
+            { label: "Broker Target #2",   rp: 3786, pct: 19.1, fill: "var(--bbri-soft)", excl: false, note: "Included in 12m fundamental median (8 calls)" },
+            { label: "Broker Target #3",   rp: 4000, pct: 25.8, fill: "var(--bbri-soft)", excl: false, note: "Included in 12m fundamental median (8 calls)" },
+            { label: "Broker Target #4",   rp: 4010, pct: 26.1, fill: "var(--bbri-soft)", excl: false, note: "Included in 12m fundamental median (8 calls)" },
+            { label: "Broker Target #5",   rp: 4100, pct: 28.9, fill: "var(--bbri-soft)", excl: false, note: "Included in 12m fundamental median (8 calls)" },
+            { label: "Broker Target #6",   rp: 4500, pct: 41.5, fill: "var(--bbri)",      excl: false, note: "Included in 12m fundamental median (8 calls)" },
+            { label: "Broker Target #7",   rp: 4600, pct: 44.7, fill: "var(--bbri)",      excl: false, note: "Included in 12m fundamental median (8 calls)" },
+            { label: "Broker Target #8",   rp: 4900, pct: 54.1, fill: "var(--bbri)",      excl: false, note: "High end of 12m fundamental range" }
+          ]
+        }
+      };
+
+      function bindDotTooltip(node, ticker, pt, price) {
+        const sign = pt.pct >= 0 ? "+" : "";
+        const html = `
+          <div class="tt-head">${ticker} &middot; ${pt.label}</div>
+          <div class="tt-row"><span>Estimate</span><b>Rp ${pt.rp.toLocaleString("en-US")}</b></div>
+          <div class="tt-row"><span>vs. Price (Rp ${price.toLocaleString("en-US")})</span><b>${sign}${pt.pct.toFixed(1)}%</b></div>
+          <div class="tt-note">${pt.note}</div>
+        `;
+        node.addEventListener("mouseenter", (e) => showTooltip(e, html));
+        node.addEventListener("mousemove", moveTooltip);
+        node.addEventListener("mouseleave", hideTooltip);
+        node.addEventListener("focus", () => {
+          const r = node.getBoundingClientRect();
+          showTooltip({ clientX: r.left + r.width / 2, clientY: r.top }, html);
+        });
+        node.addEventListener("blur", hideTooltip);
+      }
+
+      function renderChart3B(mode) {
+        const svg = document.getElementById("chart-3b");
+        svg.innerHTML = "";
+
+        if (mode === "pct") {
+          const left = 64, right = 616;
+          const minP = -5, maxP = 80;
+          const xPct = (v) => left + ((v - minP) / (maxP - minP)) * (right - left);
+
+          const yAmrt = 86;
+          const yBbri = 186;
+
+          // Vertical gridlines
+          [0, 20, 40, 60, 80].forEach((tick) => {
+            const x = xPct(tick);
+            svg.appendChild(el("line", {
+              x1: x, y1: 28, x2: x, y2: 234,
+              stroke: tick === 0 ? "var(--ink)" : "#ECE9E2",
+              "stroke-width": tick === 0 ? 1.5 : 1,
+              "stroke-dasharray": tick === 0 ? "4 3" : "none"
+            }));
+            svg.appendChild(el("text", {
+              x: x, y: 252, "text-anchor": "middle",
+              class: tick === 0 ? "svg-val" : "svg-ax"
+            }, tick === 0 ? "0% (Price)" : `+${tick}%`));
+          });
+
+          svg.appendChild(el("text", {
+            x: xPct(0), y: 19, "text-anchor": "middle", class: "svg-ax-strong"
+          }, "Current Price Anchor"));
+
+          // AMRT track
+          svg.appendChild(el("text", { x: left - 10, y: yAmrt + 4, "text-anchor": "end", class: "svg-val", fill: "var(--amrt)" }, "AMRT"));
+          svg.appendChild(el("line", { x1: left, y1: yAmrt, x2: right, y2: yAmrt, stroke: "var(--rule)", "stroke-width": 1.2 }));
+
+          // AMRT range bar (Bear to Bull)
+          svg.appendChild(el("line", {
+            x1: xPct(6.8), y1: yAmrt, x2: xPct(71.0), y2: yAmrt,
+            stroke: "var(--amrt-soft)", "stroke-width": 3
+          }));
+
+          // AMRT Price ring at 0%
+          svg.appendChild(el("circle", {
+            cx: xPct(0), cy: yAmrt, r: 6.5, fill: "var(--surface)", stroke: "var(--amrt)", "stroke-width": 2.2
+          }));
+          svg.appendChild(el("text", {
+            x: xPct(0), y: yAmrt - 14, "text-anchor": "middle", class: "svg-val", fill: "var(--amrt)"
+          }, "Rp1,315"));
+
+          // AMRT DCF Base tick
+          const xBase = xPct(60.2);
+          svg.appendChild(el("line", {
+            x1: xBase, y1: yAmrt - 14, x2: xBase, y2: yAmrt + 14,
+            stroke: "var(--amrt)", "stroke-width": 1.8
+          }));
+          svg.appendChild(el("text", {
+            x: xBase, y: yAmrt - 20, "text-anchor": "middle", class: "svg-val", fill: "var(--amrt)"
+          }, "Base +60.2%"));
+          svg.appendChild(el("text", {
+            x: xPct(71.0), y: yAmrt + 22, "text-anchor": "middle", class: "svg-ax"
+          }, "Bull Rp2,249"));
+          svg.appendChild(el("text", {
+            x: xPct(6.8) + 8, y: yAmrt + 22, "text-anchor": "start", class: "svg-ax"
+          }, "Bear +6.8%"));
+
+          estimatesData.amrt.points.forEach((pt) => {
+            const c = el("circle", {
+              cx: xPct(pt.pct), cy: yAmrt, r: pt.key ? 5.5 : 4.5,
+              fill: pt.fill, stroke: "var(--surface)", "stroke-width": 1.2,
+              class: "dot-interactive", tabindex: "0"
+            });
+            bindDotTooltip(c, "AMRT", pt, estimatesData.amrt.price);
+            svg.appendChild(c);
+          });
+
+          // BBRI track
+          svg.appendChild(el("text", { x: left - 10, y: yBbri + 4, "text-anchor": "end", class: "svg-val", fill: "var(--bbri)" }, "BBRI"));
+          svg.appendChild(el("line", { x1: left, y1: yBbri, x2: right, y2: yBbri, stroke: "var(--rule)", "stroke-width": 1.2 }));
+
+          // BBRI 12m fundamental range bar
+          svg.appendChild(el("line", {
+            x1: xPct(15.1), y1: yBbri, x2: xPct(54.1), y2: yBbri,
+            stroke: "var(--bbri-soft)", "stroke-width": 3, "stroke-opacity": 0.65
+          }));
+
+          // BBRI Price ring at 0%
+          svg.appendChild(el("circle", {
+            cx: xPct(0), cy: yBbri, r: 6.5, fill: "var(--surface)", stroke: "var(--bbri)", "stroke-width": 2.2
+          }));
+          svg.appendChild(el("text", {
+            x: xPct(0), y: yBbri - 14, "text-anchor": "middle", class: "svg-val", fill: "var(--bbri)"
+          }, "Rp3,180"));
+
+          // BBRI Median tick
+          const xMed = xPct(estimatesData.bbri.medianPct);
+          svg.appendChild(el("line", {
+            x1: xMed, y1: yBbri - 14, x2: xMed, y2: yBbri + 14,
+            stroke: "var(--bbri)", "stroke-width": 2
+          }));
+          svg.appendChild(el("text", {
+            x: xMed, y: yBbri - 20, "text-anchor": "middle", class: "svg-val", fill: "var(--bbri)"
+          }, "Median upside +27.5% (target Rp4,055)"));
+          svg.appendChild(el("text", {
+            x: xPct(54.1), y: yBbri + 22, "text-anchor": "middle", class: "svg-ax"
+          }, "High Rp4,900"));
+
+          estimatesData.bbri.points.forEach((pt) => {
+            const c = el("circle", {
+              cx: xPct(pt.pct), cy: yBbri, r: pt.excl ? 4.2 : 4.8,
+              fill: pt.excl ? "var(--surface)" : pt.fill,
+              stroke: pt.excl ? "var(--muted)" : "var(--surface)",
+              "stroke-width": pt.excl ? 1.5 : 1.2,
+              "stroke-dasharray": pt.excl ? "2 1.5" : "none",
+              class: "dot-interactive", tabindex: "0"
+            });
+            bindDotTooltip(c, "BBRI", pt, estimatesData.bbri.price);
+            svg.appendChild(c);
+          });
+
+        } else {
+          /* VIEW 2: DEDICATED RP / SHARE SCALES */
+          const left = 64, right = 616;
+
+          // --- Track 1: AMRT (Rp 1,000 - 2,400) ---
+          const yA = 74;
+          const xAmrt = (v) => left + ((v - 1000) / (2400 - 1000)) * (right - left);
+
+          svg.appendChild(el("text", { x: left, y: 22, class: "svg-panel-lbl", fill: "var(--amrt)" }, "AMRT — Rp / share (scale: 1,000 to 2,400)"));
+          [1000, 1400, 1800, 2200, 2400].forEach((t) => {
+            const x = xAmrt(t);
+            svg.appendChild(el("line", { x1: x, y1: 36, x2: x, y2: 102, stroke: "#ECE9E2", "stroke-width": 1 }));
+            svg.appendChild(el("text", { x: x, y: 117, "text-anchor": "middle", class: "svg-ax" }, t.toLocaleString("en-US")));
+          });
+          svg.appendChild(el("line", { x1: left, y1: yA, x2: right, y2: yA, stroke: "var(--rule)", "stroke-width": 1.2 }));
+          svg.appendChild(el("line", { x1: xAmrt(1404), y1: yA, x2: xAmrt(2249), y2: yA, stroke: "var(--amrt-soft)", "stroke-width": 3 }));
+
+          // AMRT Price ring
+          svg.appendChild(el("circle", { cx: xAmrt(1315), cy: yA, r: 6.5, fill: "var(--surface)", stroke: "var(--amrt)", "stroke-width": 2.2 }));
+          svg.appendChild(el("text", { x: xAmrt(1315), y: yA - 14, "text-anchor": "middle", class: "svg-val", fill: "var(--amrt)" }, "Price 1,315"));
+
+          // AMRT DCF Base tick
+          svg.appendChild(el("line", { x1: xAmrt(2107), y1: yA - 13, x2: xAmrt(2107), y2: yA + 13, stroke: "var(--amrt)", "stroke-width": 1.8 }));
+          svg.appendChild(el("text", { x: xAmrt(2107), y: yA - 18, "text-anchor": "middle", class: "svg-val", fill: "var(--amrt)" }, "Base 2,107"));
+
+          estimatesData.amrt.points.forEach((pt) => {
+            const c = el("circle", {
+              cx: xAmrt(pt.rp), cy: yA, r: pt.key ? 5.5 : 4.5,
+              fill: pt.fill, stroke: "var(--surface)", "stroke-width": 1.2,
+              class: "dot-interactive", tabindex: "0"
+            });
+            bindDotTooltip(c, "AMRT", pt, estimatesData.amrt.price);
+            svg.appendChild(c);
+          });
+
+          // --- Track 2: BBRI (Rp 3,000 - 5,200) ---
+          const yB = 204;
+          const xBbri = (v) => left + ((v - 3000) / (5200 - 3000)) * (right - left);
+
+          svg.appendChild(el("text", { x: left, y: 152, class: "svg-panel-lbl", fill: "var(--bbri)" }, "BBRI — Rp / share (scale: 3,000 to 5,200)"));
+          [3000, 3500, 4000, 4500, 5000].forEach((t) => {
+            const x = xBbri(t);
+            svg.appendChild(el("line", { x1: x, y1: 166, x2: x, y2: 232, stroke: "#ECE9E2", "stroke-width": 1 }));
+            svg.appendChild(el("text", { x: x, y: 247, "text-anchor": "middle", class: "svg-ax" }, t.toLocaleString("en-US")));
+          });
+          svg.appendChild(el("line", { x1: left, y1: yB, x2: right, y2: yB, stroke: "var(--rule)", "stroke-width": 1.2 }));
+          svg.appendChild(el("line", { x1: xBbri(3659), y1: yB, x2: xBbri(4900), y2: yB, stroke: "var(--bbri-soft)", "stroke-width": 3, "stroke-opacity": 0.65 }));
+
+          // BBRI Price ring
+          svg.appendChild(el("circle", { cx: xBbri(3180), cy: yB, r: 6.5, fill: "var(--surface)", stroke: "var(--bbri)", "stroke-width": 2.2 }));
+          svg.appendChild(el("text", { x: xBbri(3180), y: yB - 14, "text-anchor": "middle", class: "svg-val", fill: "var(--bbri)" }, "Price 3,180"));
+
+          // BBRI Median tick
+          svg.appendChild(el("line", { x1: xBbri(4055), y1: yB - 13, x2: xBbri(4055), y2: yB + 13, stroke: "var(--bbri)", "stroke-width": 2 }));
+          svg.appendChild(el("text", { x: xBbri(4055), y: yB - 18, "text-anchor": "middle", class: "svg-val", fill: "var(--bbri)" }, "Median 4,055"));
+
+          estimatesData.bbri.points.forEach((pt) => {
+            const c = el("circle", {
+              cx: xBbri(pt.rp), cy: yB, r: pt.excl ? 4.2 : 4.8,
+              fill: pt.excl ? "var(--surface)" : pt.fill,
+              stroke: pt.excl ? "var(--muted)" : "var(--surface)",
+              "stroke-width": pt.excl ? 1.5 : 1.2,
+              "stroke-dasharray": pt.excl ? "2 1.5" : "none",
+              class: "dot-interactive", tabindex: "0"
+            });
+            bindDotTooltip(c, "BBRI", pt, estimatesData.bbri.price);
+            svg.appendChild(c);
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         VIEW TOGGLE & SCROLLSPY NAVIGATION
+         ---------------------------------------------------------------------- */
+      function initToggle() {
+        const btns = document.querySelectorAll(".seg-btn");
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const view = btn.getAttribute("data-view");
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+            renderChart3B(view);
+          });
+        });
+      }
+
+      function initScrollSpy() {
+        const navLinks = document.querySelectorAll(".nav-link");
+        const sections = document.querySelectorAll(".research-section");
+        if (!("IntersectionObserver" in window)) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute("id");
+                navLinks.forEach((link) => {
+                  link.classList.toggle("is-active", link.getAttribute("data-section") === id);
+                });
+              }
+            });
+          },
+          { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+        );
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      /* ----------------------------------------------------------------------
+         INITIALIZE ALL EXHIBITS
+         ---------------------------------------------------------------------- */
+      renderChart1A();
+      renderChart1B();
+      renderChart2A();
+      renderChart2B();
+      renderChart3B("pct");
+      initToggle();
+      initScrollSpy();
+    })();
+  </script>
+</body>
+</html>
