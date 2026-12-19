@@ -1,6 +1,6 @@
 # AMRT & BBRI research database
 
-A small, auditable SQLite data layer for two Indonesian listed companies: AMRT (retail) and BBRI (bank). It is built from the files already in `C:\HermesOBD`, plus one canonical AMRT Excel model.
+A small, auditable SQLite data layer for two Indonesian listed companies: AMRT (retail) and BBRI (bank). It is built from public filings and research documents (BBRI's annual report, analyst targets, a market snapshot) plus one canonical AMRT Excel model, all listed in `docs/sources.md`. The source files are not in this repo; `data/raw/MANIFEST.json` records each file's name, size and sha256.
 
 This is the SQL layer of a three-part plan (SQL layer, Power BI pages, short interview story). It is research and educational material only, not investment advice.
 
@@ -49,7 +49,7 @@ Every fact row carries a `source_id`, and `dim_source` records the file and page
 ## Rebuild and verify
 
 ```bash
-python db/etl.py         # needs the AMRT workbook at its C:\HermesOBD path
+python db/etl.py --model path/to/AMRT_Financial_Model.xlsx   # the AMRT workbook, not in this repo
 python db/checks.py      # 16 gates, must all pass
 python db/run_queries.py # all 8 queries must return rows
 python -m pytest tests -q

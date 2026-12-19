@@ -12,7 +12,7 @@ Layers, in order of what they prove:
    targets built only from db/data/*.csv and db/build.sql (no workbook needed;
    this is the layer CI can always rebuild).
 4. Full rebuild from the canonical workbook: runs when the read-only source is
-   mounted (AMRT_MODEL env var or the default C:/HermesOBD path) and compares
+   mounted (AMRT_MODEL env var, or the workbook beside the repo) and compares
    every table and every query result against the committed database. Skipped
    where the workbook is absent.
 
@@ -38,7 +38,7 @@ QUERY_DIR = ROOT / "db" / "queries"
 DATA = ROOT / "db" / "data"
 MODEL = Path(os.environ.get(
     "AMRT_MODEL",
-    r"C:\HermesOBD\Equity Research Inspire\AMRT_Financial_Model 1 (DCF FIXED).xlsx",
+    "AMRT_Financial_Model 1 (DCF FIXED).xlsx",
 ))
 
 if str(ROOT / "db") not in sys.path:

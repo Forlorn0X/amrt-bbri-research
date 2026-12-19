@@ -1,8 +1,7 @@
 # Data contract v2: AMRT / BBRI research layer
 
 Status: frozen. Owner: Forge (architecture). Schema: `db/build.sql`. Loader: `db/etl.py`.
-Source plan: `AMRT_BBRI_dashboard_plan.md`, section 3. Original v1 draft: kept in
-`C:/Users/picol/Documents/amrt-bbri-research/docs/DATA_CONTRACT.md`.
+Source plan: `AMRT_BBRI_dashboard_plan.md`, section 3.
 
 ## What the schema is for
 
@@ -89,8 +88,8 @@ price would undo the split the review asked for.
 
 ## Manifest, not copies
 
-`data/raw/MANIFEST.json` lists the four source files with absolute path, size and sha256. No PDF or
-workbook is committed. `C:/HermesOBD` is read-only and nothing in it is modified. `.gitignore`
+`data/raw/MANIFEST.json` lists the four source files with file name, size and sha256. No PDF or
+workbook is committed, and the source files are kept read-only outside the repo. `.gitignore`
 ignores `data/raw/*` except the manifest.
 
 ## Rollback

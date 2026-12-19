@@ -32,7 +32,7 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "db" / "data"
 DEFAULT_DB = ROOT / "db" / "amrt_bbri.sqlite"
-DEFAULT_MODEL = Path(r"C:\HermesOBD\Equity Research Inspire\AMRT_Financial_Model 1 (DCF FIXED).xlsx")
+DEFAULT_MODEL = Path(os.environ.get("AMRT_MODEL", "AMRT_Financial_Model 1 (DCF FIXED).xlsx"))
 MODEL_MD5_PREFIX = "881fb8f9"
 
 # Canonical FIXED workbook: IS columns B..K are FY2021..FY2030.

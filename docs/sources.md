@@ -2,8 +2,8 @@
 
 Every number in the database traces to one of these four sources. `dim_source` in
 `db/amrt_bbri.sqlite` holds the same rows (`source_id`, file, page reference, as-of date,
-vintage note), and every fact row carries its `source_id`. The full manifest with absolute
-paths, sizes and sha256 is `data/raw/MANIFEST.json`; no source file is committed.
+vintage note), and every fact row carries its `source_id`. The full manifest with file
+names, sizes and sha256 is `data/raw/MANIFEST.json`; no source file is committed.
 
 | source_id | Company | Document | Used for | As of | Notes |
 |---|---|---|---|---|---|
