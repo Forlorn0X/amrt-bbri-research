@@ -1,8 +1,12 @@
 # AMRT & BBRI research database
 
+An auditable SQLite research data layer for AMRT and BBRI, built from public filings and research documents.
+
 A small, auditable SQLite data layer for two Indonesian listed companies: AMRT (retail) and BBRI (bank). It is built from public filings and research documents (BBRI's annual report, analyst targets, a market snapshot) plus one canonical AMRT Excel model, all listed in `docs/sources.md`. The source files are not in this repo; `data/raw/MANIFEST.json` records each file's name, size and sha256.
 
 This is the SQL layer of a three-part plan (SQL layer, Power BI pages, short interview story). It is research and educational material only, not investment advice.
+
+**Demo:** open [dashboard/AMRT_BBRI_dashboard.html](dashboard/AMRT_BBRI_dashboard.html) in a browser, or read the [PDF version](dashboard/AMRT_BBRI_dashboard.pdf). The HTML and PDF hold the same three-page institutional dashboard, and every number on it comes from the saved SQL queries.
 
 ![AMRT dashboard page 1: revenue 2021A-2030E with EBIT margin, and valuation methods against the Rp1,315 price anchor](dashboard/preview/exhibit-page1.png)
 
