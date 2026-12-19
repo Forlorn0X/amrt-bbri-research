@@ -1,0 +1,11 @@
+broker,analyst,rating,target_idr,method_stated,call_date,horizon,is_fundamental,source_url
+Yuanta,Yap Swie Cu,,4900,12-month forward,2026-08-31,12m,1,
+Indo Premier,,Buy,4600,12-month forward,2026-09-03,12m,1,
+BNI Sekuritas,Yulinda Hartanto,Buy,4500,12-month forward,2026-09-03,12m,1,
+CGS-CIMB,Handy Noverdanius,,4100,Micro credit quality re-rating,2026-09-17,12m,1,
+KB Valbury,Akhmad Nurcahyadi,Buy,4010,Gordon Growth -> P/B 1.8x FY2026,2026-07-06,12m,1,
+Ivan Ng,,Outperform,4000,12-month forward,2026-08-31,12m,1,
+S&P Global consensus (24),,Buy,3786,Pooled consensus,2026-09-22,12m,1,
+Bloomberg consensus (34),,Buy,3659,Pooled consensus,2026-08-31,12m,1,
+JPMorgan,,Overweight,3400,Jun-2027 horizon,2026-09-03,Jun-2027,1,
+Bareksa,Tim Analis Bareksa,Quick trade,3550,MA20/MA50 technical,2026-09-17,short-term,0,
