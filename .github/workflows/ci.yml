@@ -46,5 +46,39 @@ jobs:
       - name: Run all eight saved queries
         run: python db/run_queries.py
 
+      - name: Check docs/sample-output.json is not stale
+        run: |
+          python db/run_queries.py --json --out "$RUNNER_TEMP/sample-output.json"
+          python -c "import pathlib,sys; a=pathlib.Path('docs/sample-output.json').read_bytes(); b=pathlib.Path(sys.argv[1]).read_bytes(); sys.exit('docs/sample-output.json differs from a fresh run; regenerate it with: python db/run_queries.py --json --out docs/sample-output.json' if a != b else 0)" "$RUNNER_TEMP/sample-output.json"
+
       - name: Run the test suite
         run: python -m pytest tests -q
+
+  pages:
+    name: Deploy dashboard to GitHub Pages
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Only the entry page and the dashboard are published, so the database,
+      # the data CSVs and the docs never become public URLs through Pages.
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/dashboard
+          cp index.html .nojekyll _site/
+          cp dashboard/AMRT_BBRI_dashboard.html dashboard/AMRT_BBRI_dashboard.pdf _site/dashboard/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
