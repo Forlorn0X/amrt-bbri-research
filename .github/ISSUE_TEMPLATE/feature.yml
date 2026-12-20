@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a query, a company, a dashboard page or a tooling change
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like
+      description: One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
+      description: Who reads it, and what question it answers.
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: It needs a new data source (please add the document to docs/sources.md in the issue)
+        - label: It changes the SQL schema or the 16 gates (needs an architecture review)
+        - label: I can open a pull request for it

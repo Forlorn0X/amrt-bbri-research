@@ -1,0 +1,27 @@
+name: Wrong number
+description: A figure in the database, dashboard or README does not match its source
+title: "[number] "
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is the number
+      description: File, query or dashboard page, and the value you see
+      placeholder: "dashboard page 2, BBRI NPL coverage 2025 = 165.1"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What it should be
+      placeholder: "165.14 (docs/sources.md, BRI Annual Report 2025 p. 31)"
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source document and page
+      description: The house rule is that a number changes only with a source page.
+    validations:
+      required: true
