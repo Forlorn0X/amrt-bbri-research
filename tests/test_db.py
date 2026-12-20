@@ -21,6 +21,7 @@ Tests never write to the repository database: tamper tests copy it to tmp_path.
 from __future__ import annotations
 
 import csv
+import json
 import os
 import re
 import shutil
@@ -391,6 +392,32 @@ def test_cli_exit_code_2_for_missing_database(tmp_path, capsys):
     assert checks.main(["--db", str(missing)]) == 2
     assert run_queries.main(["--db", str(missing)]) == 2
     assert not missing.exists()
+
+
+def test_json_mode_prints_only_the_json_document(capsys):
+    assert run_queries.main(["--json"]) == 0
+    out, err = capsys.readouterr()
+    document = json.loads(out)  # the whole stdout parses: no trailing summary line
+    assert sorted(document) == sorted(p.name for p in QUERY_DIR.glob("*.sql"))
+    assert "all 8 queries returned rows" in err
+
+
+def test_out_writes_utf8_json_that_matches_the_committed_sample(tmp_path):
+    target = tmp_path / "sample.json"
+    assert run_queries.main(["--json", "--out", str(target)]) == 0
+    loaded = json.loads(target.read_text(encoding="utf-8"))
+    assert len(loaded) == 8
+    # Read as text: a Windows checkout may hold CRLF, while the fresh run writes LF
+    # (.gitattributes keeps the committed file LF on every platform).
+    committed = (ROOT / "docs" / "sample-output.json").read_text(encoding="utf-8")
+    assert target.read_text(encoding="utf-8") == committed, \
+        "docs/sample-output.json is stale; regenerate with run_queries.py --json --out"
+
+
+def test_out_needs_json(tmp_path, capsys):
+    with pytest.raises(SystemExit) as exc:
+        run_queries.main(["--out", str(tmp_path / "x.json")])
+    assert exc.value.code == 2
 
 
 def test_every_query_file_is_one_annotated_statement():
