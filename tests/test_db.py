@@ -407,7 +407,10 @@ def test_out_writes_utf8_json_that_matches_the_committed_sample(tmp_path):
     assert run_queries.main(["--json", "--out", str(target)]) == 0
     loaded = json.loads(target.read_text(encoding="utf-8"))
     assert len(loaded) == 8
-    assert target.read_bytes() == (ROOT / "docs" / "sample-output.json").read_bytes(), \
+    # Read as text: a Windows checkout may hold CRLF, while the fresh run writes LF
+    # (.gitattributes keeps the committed file LF on every platform).
+    committed = (ROOT / "docs" / "sample-output.json").read_text(encoding="utf-8")
+    assert target.read_text(encoding="utf-8") == committed, \
         "docs/sample-output.json is stale; regenerate with run_queries.py --json --out"
 
 

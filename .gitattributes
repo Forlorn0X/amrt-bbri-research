@@ -1,0 +1,3 @@
+# docs/sample-output.json is compared byte for byte with a fresh run in CI,
+# so it must keep LF endings on every platform (Windows checkouts default to CRLF).
+docs/sample-output.json text eol=lf
