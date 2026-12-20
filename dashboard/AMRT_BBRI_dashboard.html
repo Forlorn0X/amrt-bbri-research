@@ -56,6 +56,7 @@
   .foot { position: absolute; bottom: 0; left: 42px; right: 42px; height: 26px; display: flex; align-items: center;
     font-size: 10px; color: var(--muted); border-top: 1px solid var(--rule); }
   .foot .pg { margin-left: auto; letter-spacing: .08em; }
+  .foot a { color: inherit; text-decoration: underline; }
   @page { size: 13.333in 8.333in; margin: 0; }
   @media print {
     html, body { background: none; }
@@ -385,7 +386,7 @@
   <div class="notes">
     <b>Data notes.</b> Prices as of 7&ndash;22 Sep 2026: AMRT Rp1,315 (7 Sep), BBRI Rp3,180 (22 Sep, secondary snapshot, not an audited price). BBRI targets are media-reported secondary data (10 calls); the 12m fundamental median is Rp4,055 from 8 calls spanning Rp3,659&ndash;4,900 (+15.1% to +54.1%); JPMorgan's Rp3,400 has a Jun-2027 horizon and the Bareksa call is technical, so neither is in that median. AMRT ROE uses total equity including NCI (17.60%); BBRI ROE is the bank-only reported ratio (16.84%). Nothing here is a recommendation.
   </div>
-  <div class="foot"><span>Sources: db/amrt_bbri.sqlite; queries 03, 07, 08; BBRI targets CSV &middot; see docs/metric-bases.md</span><span class="pg">PAGE 3 / 3</span></div>
+  <div class="foot"><span>Sources: db/amrt_bbri.sqlite; queries 03, 07, 08; BBRI targets CSV &middot; see docs/metric-bases.md &middot; <a href="AMRT_BBRI_dashboard.pdf">PDF</a></span><span class="pg">PAGE 3 / 3</span></div>
 </section>
 
 </body>
