@@ -1579,6 +1579,528 @@ svg text {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   PRINT / PDF DECK — 5-PAGE COBALT BLUEPRINT SUMMARY (16:9 LANDSCAPE)
+   Hidden on screen; active when exporting AMRT_BBRI_dashboard.pdf or printing.
+   ========================================================================== */
+.print-deck {
+  display: none;
+}
+
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 1280px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #EEF2F9 !important;
+    overflow: visible !important;
+  }
+
+  .app, .tooltip {
+    display: none !important;
+  }
+
+  .print-deck {
+    display: block !important;
+    width: 1280px;
+  }
+
+  .p-page {
+    width: 1280px;
+    height: 720px;
+    padding: 20px 28px 18px;
+    background-color: #EEF2F9;
+    background-image:
+      linear-gradient(rgba(34, 72, 245, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 72, 245, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+  }
+
+  .p-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .p-head {
+    background: #FFFFFF;
+    border: 1px solid #D2DCF0;
+    border-radius: 13px;
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-shrink: 0;
+  }
+
+  .p-head-left {
+    min-width: 0;
+  }
+
+  .p-kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3px;
+  }
+
+  .p-badge {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #2248F5;
+    background: #E6EDFF;
+    border: 1px solid #C7D5FD;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .p-basis {
+    font-size: 13px;
+    font-weight: 500;
+    color: #52627A;
+  }
+
+  .p-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    color: #0F172A;
+    line-height: 1.2;
+  }
+
+  .p-head-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .p-hero-pill {
+    background: #F4F7FF;
+    border: 1.5px solid #C7D5FD;
+    border-radius: 10px;
+    padding: 6px 14px;
+    text-align: right;
+  }
+
+  .p-hero-val {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 800;
+    color: #2248F5;
+    line-height: 1.1;
+  }
+
+  .p-hero-lbl {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #52627A;
+    margin-top: 2px;
+  }
+
+  .p-pg {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #2248F5;
+    padding: 7px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .p-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .p-cols {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .p-cols.two-eq { grid-template-columns: 1fr 1fr; }
+  .p-cols.val-split { grid-template-columns: 1.02fr 1.15fr; }
+  .p-cols.src-split { grid-template-columns: 1.45fr 1fr; }
+
+  .p-card {
+    background: #FFFFFF;
+    border: 1px solid #D2DCF0;
+    border-radius: 14px;
+    padding: 14px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .p-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .p-card-title {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0F172A;
+    margin: 0;
+  }
+
+  .p-card-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2248F5;
+  }
+
+  .p-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  .p-card svg {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: block;
+    overflow: visible;
+  }
+
+  /* Bottom "What Does It Mean?" Plain-English Strip */
+  .p-meaning {
+    background: linear-gradient(135deg, #F3F6FF 0%, #FFFFFF 65%);
+    border: 1.5px solid #C7D5FD;
+    border-radius: 12px;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .p-meaning-tag {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: #2248F5;
+    padding: 6px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .p-meaning-text {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: #1E293B;
+  }
+
+  .p-meaning-text strong {
+    color: #0F172A;
+  }
+
+  /* Print KPI Sparkline Row (Page 1) */
+  .p-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .p-kpi {
+    background: #FFFFFF;
+    border: 1px solid #D2DCF0;
+    border-radius: 12px;
+    padding: 12px 15px 10px;
+  }
+
+  .p-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .p-kpi-lbl {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #52627A;
+    text-transform: uppercase;
+  }
+
+  .p-kpi-delta {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2248F5;
+    background: #E6EDFF;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .p-kpi-val {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 4px 0 4px;
+  }
+
+  .p-kpi-desc {
+    font-size: 13px;
+    color: #475569;
+    margin: 0 0 6px;
+  }
+
+  /* Print Matrix (Page 3) */
+  .p-matrix {
+    display: grid;
+    grid-template-columns: 112px repeat(3, 1fr);
+    gap: 7px;
+    flex: 1;
+    align-content: center;
+  }
+
+  .p-mhead {
+    background: #F4F7FF;
+    border: 1px solid #D2DCF0;
+    border-radius: 8px;
+    padding: 7px 6px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  .p-mcell {
+    border-radius: 8px;
+    border: 1.5px solid #9CB2E6;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+  }
+
+  .p-mcell.tier-peak { background: #2248F5; border-color: #1835C4; color: #FFFFFF; }
+  .p-mcell.tier-high { background: #C7D5FD; border-color: #5A79F2; color: #0F172A; }
+  .p-mcell.tier-med {
+    background: repeating-linear-gradient(-45deg, #EDF2FF, #EDF2FF 4px, #CFDDFC 4px, #CFDDFC 5.5px);
+    border-color: #5A79F2;
+    color: #0F172A;
+  }
+  .p-mcell.tier-low {
+    background: repeating-linear-gradient(-45deg, #FFFFFF, #FFFFFF 5px, #E6EDFF 5px, #E6EDFF 6.5px);
+    border-color: #9CB2E6;
+    color: #0F172A;
+  }
+  .p-mcell.is-base {
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4.5px #2248F5;
+  }
+
+  .p-mv { font-size: 14.5px; font-weight: 800; }
+  .p-mu { font-size: 12px; font-weight: 700; opacity: 0.9; }
+  .p-base-pill {
+    font-size: 10px;
+    font-weight: 800;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 1px 5px;
+    border-radius: 999px;
+    margin-left: 4px;
+  }
+
+  /* Page 3 Donut Split Box */
+  .p-donut-row {
+    display: grid;
+    grid-template-columns: 156px 1fr;
+    gap: 12px;
+    align-items: center;
+    background: #F6F8FE;
+    border: 1px solid #D2DCF0;
+    border-radius: 11px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .p-ev-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .p-ev-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #D2DCF0;
+  }
+
+  .p-ev-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .p-ev-item b { font-family: var(--font-mono); color: #0F172A; font-size: 13px; white-space: nowrap; }
+
+  /* Page 5 Comparison & Sources */
+  .p-cmp-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .p-cmp {
+    background: #FFFFFF;
+    border: 1px solid #D2DCF0;
+    border-radius: 11px;
+    padding: 9px 11px;
+  }
+
+  .p-cmp-t {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #52627A;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .p-cmp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .p-cmp-box {
+    background: #F6F8FE;
+    border: 1px solid #D2DCF0;
+    border-radius: 7px;
+    padding: 5px 7px;
+  }
+
+  .p-cmp-box.amrt { border-top: 3px solid #2248F5; }
+  .p-cmp-box.bbri { border-top: 3px solid #6382F2; }
+
+  .p-cmp-co { font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; color: #52627A; }
+  .p-cmp-n { font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: #0F172A; }
+  .p-cmp-b { font-size: 11.5px; color: #52627A; line-height: 1.2; margin-top: 1px; }
+
+  .p-src-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .p-src-item {
+    background: #F6F8FE;
+    border: 1px solid #D2DCF0;
+    border-radius: 9px;
+    padding: 8px 11px;
+  }
+
+  .p-src-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+
+  .p-src-name { font-size: 13px; font-weight: 750; color: #0F172A; }
+  .p-src-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: #2248F5;
+    background: #E6EDFF;
+    padding: 1px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .p-src-txt { font-size: 12.5px; color: #334155; line-height: 1.35; margin: 0; }
+
+  .p-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .p-rule-line {
+    font-size: 13px;
+    color: #1E293B;
+    line-height: 1.38;
+    margin: 0;
+  }
+
+  .p-disclaimer {
+    background: #2248F5;
+    color: #FFFFFF;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+}
 </style>
 </head>
 <body>
@@ -1675,6 +2197,9 @@ svg text {
 
 <!-- FLOATING HOVER TOOLTIP -->
 <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+<!-- PRINT / PDF 5-PAGE COBALT BLUEPRINT DECK (HIDDEN ON SCREEN) -->
+<div class="print-deck" id="print-deck" aria-hidden="true"></div>
 
 <!-- SHARED SVG HATCH PATTERNS (REUSABLE BLUEPRINT TEXTURES) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3668,9 +4193,579 @@ svg text {
     }
   }, { passive: true });
 
+  /* ==========================================================================
+     PRINT / PDF DECK BUILDER (5 UNCLUTTERED COBALT BLUEPRINT PAGES)
+     Every SVG injects local <defs> so Chromium --print-to-pdf renders crisp
+     vector hatching reliably on every page.
+     ========================================================================== */
+  function printDefs(prefix) {
+    return `
+      <defs>
+        <pattern id="${prefix}-hb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#E8EEFF"/>
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#5E7DF2" stroke-width="2.1"/>
+        </pattern>
+        <pattern id="${prefix}-hl" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="#F8FAFF"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#99B0F5" stroke-width="1.8"/>
+        </pattern>
+        <pattern id="${prefix}-hd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="#D5E1FE"/>
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#375AF0" stroke-width="1.8"/>
+        </pattern>
+        <linearGradient id="${prefix}-ab" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2248F5" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#2248F5" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+    `;
+  }
+
+  function renderPrintDeck() {
+    const deck = $("print-deck");
+    if (!deck) return;
+
+    // --- PAGE 1: OVERVIEW ---
+    const p1Sparks = [
+      { lbl: "AMRT SALES", delta: "+10.5% CAGR", val: "Rp126.7T", desc: "FY2025 consolidated revenue (+7.2% YoY)", pts: [84.9, 96.9, 106.9, 118.2, 126.7] },
+      { lbl: "AMRT DCF BASE", delta: "+60.2%", val: "Rp2,107", desc: "vs. Rp1,315 primary price anchor (7 Sep 2026)", pts: [1315, 1404, 1889, 1998, 2107, 2249] },
+      { lbl: "BBRI COVERAGE", delta: "5-Yr Low", val: "165.1%", desc: "Down from 291.5% in 2022 as NPL hit 3.29%", pts: [278.14, 291.54, 215.27, 199.43, 165.14] },
+      { lbl: "BBRI TARGET", delta: "+27.5%", val: "Rp4,055", desc: "Median of 8 fundamental 12m calls vs. Rp3,180", pts: [3180, 3659, 3786, 4055, 4500, 4900] }
+    ];
+
+    const p1KpiHtml = p1Sparks.map((s, idx) => {
+      const minV = Math.min(...s.pts) * 0.92;
+      const maxV = Math.max(...s.pts) * 1.04;
+      const poly = s.pts.map((v, i) => `${(4 + (i / (s.pts.length - 1)) * 212).toFixed(1)},${(34 - ((v - minV) / (maxV - minV)) * 28).toFixed(1)}`);
+      return `
+        <div class="p-kpi">
+          <div class="p-kpi-top"><span class="p-kpi-lbl">${s.lbl}</span><span class="p-kpi-delta">${s.delta}</span></div>
+          <div class="p-kpi-val">${s.val}</div>
+          <p class="p-kpi-desc">${s.desc}</p>
+          <svg viewBox="0 0 220 38" style="width:100%;height:34px;display:block">
+            ${printDefs("sp" + idx)}
+            <path d="M 4,36 L ${poly.join(" L ")} L 216,36 Z" fill="url(#sp${idx}-ab)"/>
+            <polyline fill="none" stroke="#2248F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly.join(" ")}"/>
+          </svg>
+        </div>
+      `;
+    }).join("");
+
+    const page1 = `
+      <section class="p-page">
+        <header class="p-head">
+          <div class="p-head-left">
+            <div class="p-kicker-row"><span class="p-badge">01 · RESEARCH OVERVIEW</span><span class="p-basis">Two Indonesian Listed Giants · 1 Auditable SQLite Database (IDR)</span></div>
+            <h1 class="p-title">What This Research Is About: AMRT vs. BBRI</h1>
+          </div>
+          <div class="p-head-right">
+            <div class="p-hero-pill"><span class="p-hero-val">8 Queries</span><span class="p-hero-lbl">16 automated audit gates</span></div>
+            <span class="p-pg">PAGE 1 / 5</span>
+          </div>
+        </header>
+        <div class="p-body">
+          <div class="p-card" style="flex:1">
+            <div class="p-card-head"><h2 class="p-card-title">Auditable Research Architecture</h2><span class="p-card-sub">Every Number Traced to SQL &amp; Source Page</span></div>
+            <svg viewBox="0 0 1160 250">
+              ${printDefs("p1")}
+              <line x1="330" y1="125" x2="452" y2="125" stroke="#2248F5" stroke-width="2.4" stroke-dasharray="7 5"/>
+              <polygon points="456,125 444,118 444,132" fill="#2248F5"/>
+              <line x1="708" y1="125" x2="830" y2="125" stroke="#2248F5" stroke-width="2.4" stroke-dasharray="7 5"/>
+              <polygon points="704,125 716,118 716,132" fill="#2248F5"/>
+              <line x1="580" y1="42" x2="580" y2="66" stroke="#2248F5" stroke-width="2.4" stroke-dasharray="6 4"/>
+              <line x1="580" y1="184" x2="580" y2="208" stroke="#2248F5" stroke-width="2.4" stroke-dasharray="6 4"/>
+
+              <rect x="382" y="6" width="396" height="36" rx="18" fill="#F6F8FE" stroke="#9CB2E6" stroke-width="1.5"/>
+              <text x="580" y="29" text-anchor="middle" class="svg-mono" fill="#1E293B" font-size="13.5" font-weight="800">4 VERIFIED DOCUMENTS · SHA-256 MANIFEST</text>
+
+              <rect x="352" y="208" width="456" height="36" rx="18" fill="#E6EDFF" stroke="#5A79F2" stroke-width="1.5"/>
+              <text x="580" y="231" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="13.5" font-weight="800">8 SAVED SQL QUERIES  →  16 AUDIT GATES PASSING</text>
+
+              <rect x="34" y="48" width="296" height="154" rx="14" fill="#FFFFFF" stroke="#2248F5" stroke-width="2"/>
+              <rect x="34" y="48" width="296" height="40" rx="14" fill="#2248F5"/>
+              <rect x="34" y="72" width="296" height="16" fill="#2248F5"/>
+              <text x="54" y="73" class="svg-mono" fill="#FFFFFF" font-size="15" font-weight="800">AMRT · RETAIL</text>
+              <text x="310" y="73" text-anchor="end" class="svg-mono" fill="#DCE5FF" font-size="13" font-weight="700">ALFAMART</text>
+              <text x="54" y="116" fill="#0F172A" font-size="15.5" font-weight="750">Sumber Alfaria Trijaya</text>
+              <text x="54" y="142" fill="#475569" font-size="14">Actuals: FY2021–2025 (consolidated)</text>
+              <text x="54" y="165" fill="#475569" font-size="14">Forecast: FY2026E–2030E (model)</text>
+              <text x="54" y="188" fill="#2248F5" font-size="13.5" font-weight="700">Focus: Margins, Cash &amp; DCF Risk</text>
+
+              <rect x="456" y="66" width="248" height="118" rx="14" fill="url(#p1-hl)" stroke="#2248F5" stroke-width="2.2"/>
+              <ellipse cx="502" cy="142" rx="22" ry="8" fill="#C7D5FD" stroke="#2248F5" stroke-width="1.6"/>
+              <path d="M480 126 L480 142 A22 8 0 0 0 524 142 L524 126 Z" fill="#C7D5FD" stroke="#2248F5" stroke-width="1.6"/>
+              <ellipse cx="502" cy="126" rx="22" ry="8" fill="#E6EDFF" stroke="#2248F5" stroke-width="1.6"/>
+              <path d="M480 108 L480 126 A22 8 0 0 0 524 126 L524 108 Z" fill="#2248F5" stroke="#1835C4" stroke-width="1.6"/>
+              <ellipse cx="502" cy="108" rx="22" ry="8" fill="#4C6DF7" stroke="#1835C4" stroke-width="1.6"/>
+              <text x="540" y="106" class="svg-mono" fill="#2248F5" font-size="14.5" font-weight="800">SQLITE CORE</text>
+              <text x="540" y="129" fill="#0F172A" font-size="14.5" font-weight="750">8 Tables · 3 Views</text>
+              <text x="540" y="150" fill="#475569" font-size="13.5">250 financial facts</text>
+              <text x="540" y="170" fill="#475569" font-size="13.5">60 ratios · 15 calls</text>
+
+              <rect x="830" y="48" width="296" height="154" rx="14" fill="#FFFFFF" stroke="#5A79F2" stroke-width="2"/>
+              <rect x="830" y="48" width="296" height="40" rx="14" fill="url(#p1-hd)"/>
+              <rect x="830" y="72" width="296" height="16" fill="url(#p1-hd)"/>
+              <line x1="830" y1="88" x2="1126" y2="88" stroke="#5A79F2" stroke-width="1.5"/>
+              <text x="850" y="73" class="svg-mono" fill="#0F172A" font-size="15" font-weight="800">BBRI · BANK</text>
+              <text x="1106" y="73" text-anchor="end" class="svg-mono" fill="#1835C4" font-size="13" font-weight="700">BRI</text>
+              <text x="850" y="116" fill="#0F172A" font-size="15.5" font-weight="750">Bank Rakyat Indonesia</text>
+              <text x="850" y="142" fill="#475569" font-size="14">Actuals: FY2021–2025 (AR 2025)</text>
+              <text x="850" y="165" fill="#475569" font-size="14">Targets: 10 Secondary Broker Calls</text>
+              <text x="850" y="188" fill="#2248F5" font-size="13.5" font-weight="700">Focus: Credit Stress &amp; Bank Health</text>
+            </svg>
+          </div>
+          <div class="p-kpis">${p1KpiHtml}</div>
+          <div class="p-meaning">
+            <span class="p-meaning-tag">What Does It Mean?</span>
+            <p class="p-meaning-text"><strong>Two different business engines in one transparent database:</strong> Alfamart (AMRT) earns steady cash from everyday retail sales, while Bank Rakyat Indonesia (BBRI) grows loans rapidly but faces higher bad-loan costs. Every figure in this deck is checked by 16 automated SQL gates, and separate accounting bases are always labelled and never blended.</p>
+          </div>
+        </div>
+      </section>
+    `;
+
+    // --- PAGE 2: AMRT GROWTH & CASH QUALITY ---
+    const mData = DATA.amrtMargin;
+    const mLeft = 52, mRight = 568, mStep = (mRight - mLeft) / mData.length;
+    const mCx = (i) => mLeft + mStep * i + mStep / 2;
+    const yM = (v) => 126 - ((v - 3.0) / 1.4) * 90;
+    const yR = (v) => 332 - (v / 190) * 164;
+    const mFcX = mLeft + mStep * 5;
+    const mActLine = mData.slice(0, 5).map((d, i) => `${mCx(i).toFixed(1)},${yM(d.margin).toFixed(1)}`).join(" ");
+    const mFcLine = mData.slice(4).map((d, i) => `${mCx(i + 4).toFixed(1)},${yM(d.margin).toFixed(1)}`).join(" ");
+
+    const mBars = mData.map((d, i) => {
+      const x = mCx(i), yb = yR(d.rev), yp = yM(d.margin);
+      const revLbl = (i === 0 || i === 4 || i === 9) ? `<text x="${x}" y="${yb - 7}" text-anchor="middle" class="svg-mono" fill="${d.fc ? "#2248F5" : "#0F172A"}" font-size="12" font-weight="800">${d.rev.toFixed(1)}</text>` : "";
+      const mLbl = (i === 2 || i === 3 || i === 4 || i === 9)
+        ? `<text x="${x}" y="${yp + (i === 3 ? 20 : -11)}" text-anchor="middle" class="svg-mono" fill="${i === 2 || i === 9 ? "#2248F5" : "#0F172A"}" font-size="12" font-weight="800">${d.margin.toFixed(2)}%</text>` : "";
+      return `
+        <rect x="${(x - 16).toFixed(1)}" y="${yb.toFixed(1)}" width="32" height="${(332 - yb).toFixed(1)}" rx="4" fill="${d.fc ? "url(#p2a-hb)" : "#2248F5"}" stroke="${d.fc ? "#4C6DF7" : "#1835C4"}" stroke-width="1.3"/>
+        ${revLbl}
+        <circle cx="${x.toFixed(1)}" cy="${yp.toFixed(1)}" r="4.2" fill="${d.fc ? "#FFFFFF" : "#0F172A"}" stroke="${d.fc ? "#2248F5" : "#FFFFFF"}" stroke-width="2"/>
+        ${mLbl}
+        <text x="${x.toFixed(1)}" y="352" text-anchor="middle" fill="${d.fc ? "#52627A" : "#0F172A"}" font-size="11.5" font-weight="${d.fc ? 600 : 750}">${d.yr}</text>
+      `;
+    }).join("");
+
+    const cData = DATA.amrtCash;
+    const cLeft = 48, cRight = 568, cStep = (cRight - cLeft) / cData.length;
+    const cCx = (i) => cLeft + cStep * i + cStep / 2;
+    const yC = (v) => 332 - (v / 13.5) * 280;
+    const cFcX = cLeft + cStep * 5;
+    const cBars = cData.map((d, i) => {
+      const x = cCx(i), yo = yC(d.ocf), yn = yC(d.ni);
+      const pillFill = i === 4 ? "#2248F5" : "#FFFFFF";
+      const pillTxt = i === 4 ? "#FFFFFF" : "#0F172A";
+      const pillStroke = i === 4 ? "#2248F5" : "#9CB2E6";
+      return `
+        <rect x="${(x - 17).toFixed(1)}" y="${yo.toFixed(1)}" width="15" height="${(332 - yo).toFixed(1)}" rx="3" fill="${d.fc ? "url(#p2b-hb)" : "#2248F5"}" stroke="${d.fc ? "#4C6DF7" : "#1835C4"}" stroke-width="1.2"/>
+        <rect x="${(x + 2).toFixed(1)}" y="${yn.toFixed(1)}" width="15" height="${(332 - yn).toFixed(1)}" rx="3" fill="${d.fc ? "url(#p2b-hl)" : "#C7D5FD"}" stroke="#5A79F2" stroke-width="1.2"/>
+        <rect x="${(x - 21).toFixed(1)}" y="${(yo - 24).toFixed(1)}" width="42" height="18" rx="9" fill="${pillFill}" stroke="${pillStroke}" stroke-width="1.1"/>
+        <text x="${x.toFixed(1)}" y="${(yo - 11.5).toFixed(1)}" text-anchor="middle" class="svg-mono" fill="${pillTxt}" font-size="10.5" font-weight="800">${d.ratio.toFixed(2)}×</text>
+        <text x="${x.toFixed(1)}" y="352" text-anchor="middle" fill="${d.fc ? "#52627A" : "#0F172A"}" font-size="11.5" font-weight="${d.fc ? 600 : 750}">${d.yr}</text>
+      `;
+    }).join("");
+
+    const page2 = `
+      <section class="p-page">
+        <header class="p-head">
+          <div class="p-head-left">
+            <div class="p-kicker-row"><span class="p-badge">02 · AMRT · RETAIL ENGINE</span><span class="p-basis">Consolidated Actuals FY2021–2025 (Solid) · Model Forecast FY2026E–2030E (Hatched)</span></div>
+            <h1 class="p-title">AMRT: Steady Sales Growth Backed by Over 2× Real Cash Flow</h1>
+          </div>
+          <div class="p-head-right">
+            <div class="p-hero-pill"><span class="p-hero-val">Rp126.7T · 2.16×</span><span class="p-hero-lbl">FY25 revenue &amp; OCF/NI</span></div>
+            <span class="p-pg">PAGE 2 / 5</span>
+          </div>
+        </header>
+        <div class="p-body">
+          <div class="p-cols two-eq">
+            <div class="p-card">
+              <div class="p-card-head"><h2 class="p-card-title">Revenue &amp; EBIT Margin (2021A–2030E)</h2><span class="p-card-sub">Query 01</span></div>
+              <div class="p-legend">
+                <span class="legend-item"><i class="swatch solid"></i>Actual Revenue</span>
+                <span class="legend-item"><i class="swatch hatch"></i>Forecast</span>
+                <span class="legend-item"><i class="swatch line"></i>EBIT Margin %</span>
+              </div>
+              <svg viewBox="0 0 584 366">
+                ${printDefs("p2a")}
+                <rect x="${mFcX}" y="12" width="${mRight - mFcX}" height="320" fill="#F4F7FF" rx="6"/>
+                <line x1="${mFcX}" y1="12" x2="${mFcX}" y2="332" stroke="#5A79F2" stroke-width="1.4" stroke-dasharray="5 4"/>
+                <rect x="${mFcX + 12}" y="16" width="150" height="21" rx="10" fill="#E6EDFF" stroke="#9CB2E6" stroke-width="1"/>
+                <text x="${mFcX + 87}" y="30" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="10.5" font-weight="800">MODEL FORECAST</text>
+                <text x="${mLeft}" y="22" class="svg-mono" fill="#52627A" font-size="11.5" font-weight="800">EBIT MARGIN (%)</text>
+                ${[3.0, 3.5, 4.0].map((t) => `<line x1="${mLeft}" y1="${yM(t)}" x2="${mRight}" y2="${yM(t)}" stroke="${t === 3.0 ? "#9CB2E6" : "#E4EBF7"}" stroke-width="1"/><text x="${mLeft - 8}" y="${yM(t) + 4}" text-anchor="end" fill="#52627A" font-size="11.5" font-weight="600">${t.toFixed(1)}%</text>`).join("")}
+                <text x="${mLeft}" y="158" class="svg-mono" fill="#52627A" font-size="11.5" font-weight="800">NET REVENUE (IDR TRILLION)</text>
+                ${[0, 50, 100, 150].map((t) => `<line x1="${mLeft}" y1="${yR(t)}" x2="${mRight}" y2="${yR(t)}" stroke="${t === 0 ? "#0F172A" : "#E4EBF7"}" stroke-width="${t === 0 ? 1.6 : 1}"/><text x="${mLeft - 8}" y="${yR(t) + 4}" text-anchor="end" fill="#52627A" font-size="11.5" font-weight="600">${t === 0 ? "0" : t + "T"}</text>`).join("")}
+                <polyline fill="none" stroke="#0F172A" stroke-width="2.4" points="${mActLine}"/>
+                <polyline fill="none" stroke="#2248F5" stroke-width="2.2" stroke-dasharray="6 4" points="${mFcLine}"/>
+                ${mBars}
+              </svg>
+            </div>
+            <div class="p-card">
+              <div class="p-card-head"><h2 class="p-card-title">Operating Cash Flow vs. Net Income</h2><span class="p-card-sub">Query 02 · CapEx 2.02%</span></div>
+              <div class="p-legend">
+                <span class="legend-item"><i class="swatch solid"></i>OCF (Actual)</span>
+                <span class="legend-item"><i class="swatch hatch"></i>OCF (Forecast)</span>
+                <span class="legend-item"><i class="swatch soft"></i>Net Income</span>
+                <span class="legend-item"><span class="swatch-pill">2.16×</span>OCF/NI</span>
+              </div>
+              <svg viewBox="0 0 584 366">
+                ${printDefs("p2b")}
+                <rect x="${cFcX}" y="12" width="${cRight - cFcX}" height="320" fill="#F4F7FF" rx="6"/>
+                <line x1="${cFcX}" y1="12" x2="${cFcX}" y2="332" stroke="#5A79F2" stroke-width="1.4" stroke-dasharray="5 4"/>
+                <rect x="${cFcX + 12}" y="16" width="150" height="21" rx="10" fill="#E6EDFF" stroke="#9CB2E6" stroke-width="1"/>
+                <text x="${cFcX + 87}" y="30" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="10.5" font-weight="800">MODEL FORECAST</text>
+                <text x="${cLeft}" y="22" class="svg-mono" fill="#52627A" font-size="11.5" font-weight="800">IDR TRILLION · FY25 D&amp;A 3.55%</text>
+                ${[0, 3, 6, 9, 12].map((t) => `<line x1="${cLeft}" y1="${yC(t)}" x2="${cRight}" y2="${yC(t)}" stroke="${t === 0 ? "#0F172A" : "#E4EBF7"}" stroke-width="${t === 0 ? 1.6 : 1}"/><text x="${cLeft - 8}" y="${yC(t) + 4}" text-anchor="end" fill="#52627A" font-size="11.5" font-weight="600">${t === 0 ? "0" : t + "T"}</text>`).join("")}
+                ${cBars}
+              </svg>
+            </div>
+          </div>
+          <div class="p-meaning">
+            <span class="p-meaning-tag">What Does It Mean?</span>
+            <p class="p-meaning-text"><strong>Strong cash backs slower margin recovery:</strong> Alfamart grew sales 10.53% per year from 2021 to 2025, though 2025 (+7.2%) was its slowest actual year and EBIT margin (3.60%) sits below its 2023 peak (4.14%). Crucially, shoppers pay immediately at checkout—producing <strong>Rp7.7T in operating cash vs. Rp3.6T in net profit (2.16×)</strong> to self-fund expansion.</p>
+          </div>
+        </div>
+      </section>
+    `;
+
+    // --- PAGE 3: AMRT VALUATION & SENSITIVITY MATRIX ---
+    const valMethods = DATA.amrtValuation.methods;
+    const vxS = (v) => 106 + (v / 2450) * 326;
+    const vpx = vxS(1315);
+    const vFills = { solid: "#2248F5", soft: "#C7D5FD", hatch: "url(#p3-hb)", light: "url(#p3-hl)" };
+    const vStrokes = { solid: "#1835C4", soft: "#4C6DF7", hatch: "#4C6DF7", light: "#8EA5ED" };
+    const vRows = valMethods.map((m, i) => {
+      const cy = 44 + i * 38;
+      const w = vxS(m.val) - 106;
+      return `
+        <text x="98" y="${cy + 5}" text-anchor="end" fill="#0F172A" font-size="13" font-weight="700">${m.name}</text>
+        <rect x="106" y="${cy - 12}" width="${w.toFixed(1)}" height="24" rx="5" fill="${vFills[m.style]}" stroke="${vStrokes[m.style]}" stroke-width="1.4"/>
+        <text x="${(106 + w + 7).toFixed(1)}" y="${cy + 5}" class="svg-mono" fill="#0F172A" font-size="12.5" font-weight="800">${fmtRp(Math.round(m.val))}</text>
+        <text x="${(106 + w + 64).toFixed(1)}" y="${cy + 5}" class="svg-mono" fill="#2248F5" font-size="12.5" font-weight="800">+${m.upside.toFixed(1)}%</text>
+      `;
+    }).join("");
+
+    const dR = 54, dCirc = 2 * Math.PI * dR, dTvLen = 0.768 * dCirc;
+    const sens = DATA.amrtSensitivity;
+    const pMatrixHtml = `
+      <div class="p-mhead" style="color:#52627A">WACC ↓ / g →</div>
+      ${sens.gCols.map((g) => `<div class="p-mhead">Growth ${g}</div>`).join("")}
+      ${sens.rows.map((r) => `
+        <div class="p-mhead">${r.wacc}</div>
+        ${r.vals.map((fv, ci) => {
+          const up = (fv / sens.price - 1) * 100;
+          const tier = fv >= 3000 ? "tier-peak" : fv >= 2500 ? "tier-high" : fv >= 2200 ? "tier-med" : "tier-low";
+          const isBase = r.isBaseRow && ci === 1;
+          return `<div class="p-mcell ${tier}${isBase ? " is-base" : ""}"><span><span class="p-mv">${fmtRp(Math.round(fv))}</span>${isBase ? `<span class="p-base-pill">BASE</span>` : ""}</span><span class="p-mu">+${up.toFixed(0)}%</span></div>`;
+        }).join("")}
+      `).join("")}
+    `;
+
+    const page3 = `
+      <section class="p-page">
+        <header class="p-head">
+          <div class="p-head-left">
+            <div class="p-kicker-row"><span class="p-badge">03 · AMRT · VALUATION &amp; STRESS TEST</span><span class="p-basis">Implied Fair Value vs. Rp1,315 Primary Anchor (7 Sep 2026) · SQL Formula: Value / Price − 1</span></div>
+            <h1 class="p-title">AMRT Valuation Clears Price, But 76.8% Hinges on Long-Term Value</h1>
+          </div>
+          <div class="p-head-right">
+            <div class="p-hero-pill"><span class="p-hero-val">+60.2% · 18/18</span><span class="p-hero-lbl">DCF base &amp; grid above price</span></div>
+            <span class="p-pg">PAGE 3 / 5</span>
+          </div>
+        </header>
+        <div class="p-body">
+          <div class="p-cols val-split">
+            <div class="p-card">
+              <div class="p-card-head"><h2 class="p-card-title">Valuation Methods vs. Rp1,315 Anchor</h2><span class="p-card-sub">Query 03</span></div>
+              <svg viewBox="0 0 540 236">
+                ${printDefs("p3")}
+                ${[0, 600, 1200, 1800, 2400].map((t) => `<line x1="${vxS(t)}" y1="26" x2="${vxS(t)}" y2="212" stroke="${t === 0 ? "#0F172A" : "#E4EBF7"}" stroke-width="${t === 0 ? 1.6 : 1}"/><text x="${vxS(t)}" y="229" text-anchor="middle" fill="#52627A" font-size="11.5" font-weight="600">${t.toLocaleString("en-US")}</text>`).join("")}
+                ${vRows}
+                <line x1="${vpx}" y1="22" x2="${vpx}" y2="214" stroke="#0F172A" stroke-width="2" stroke-dasharray="5 3"/>
+                <rect x="${vpx - 56}" y="1" width="112" height="21" rx="10" fill="#0F172A"/>
+                <text x="${vpx}" y="15.5" text-anchor="middle" class="svg-mono" fill="#FFFFFF" font-size="11.5" font-weight="800">PRICE Rp1,315</text>
+              </svg>
+              <div class="p-donut-row">
+                <svg viewBox="0 0 160 156" style="width:154px;height:148px;flex:none">
+                  ${printDefs("p3d")}
+                  <circle cx="80" cy="78" r="${dR}" fill="none" stroke="url(#p3d-hb)" stroke-width="26"/>
+                  <circle cx="80" cy="78" r="${dR + 13}" fill="none" stroke="#9CB2E6" stroke-width="1.2"/>
+                  <circle cx="80" cy="78" r="${dR}" fill="none" stroke="#2248F5" stroke-width="26" stroke-dasharray="${dTvLen.toFixed(1)} ${(dCirc - dTvLen).toFixed(1)}" transform="rotate(-90 80 78)"/>
+                  <circle cx="80" cy="78" r="${dR - 13}" fill="#FFFFFF" stroke="#9CB2E6" stroke-width="1.2"/>
+                  <text x="80" y="79" text-anchor="middle" class="svg-mono" fill="#0F172A" font-size="22" font-weight="800">76.8%</text>
+                  <text x="80" y="95" text-anchor="middle" class="svg-mono" fill="#52627A" font-size="9.5" font-weight="700">TERMINAL VAL</text>
+                </svg>
+                <div class="p-ev-list">
+                  <div class="p-ev-item"><span>Post-2030 Terminal</span><b style="color:#2248F5">76.8% (Rp64.94T)</b></div>
+                  <div class="p-ev-item"><span>Near-Term 5-Yr FCFF</span><b>23.2% (Rp19.65T)</b></div>
+                  <div class="p-ev-item"><span>Base EV &amp; WACC</span><b>Rp84.59T · 10.13%</b></div>
+                  <div class="p-ev-item"><span>Bull / Bear TV Share</span><b>77.3% / 71.0%</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-card">
+              <div class="p-card-head"><h2 class="p-card-title">DCF Sensitivity Matrix (WACC × Growth)</h2><span class="p-card-sub">Query 04 · 18 Scenarios</span></div>
+              <div class="p-legend">
+                <span class="legend-item"><i class="swatch solid"></i>Peak (&ge;3,000)</span>
+                <span class="legend-item"><i class="swatch soft"></i>High</span>
+                <span class="legend-item"><i class="swatch hatch"></i>Mid</span>
+                <span class="legend-item"><i class="swatch" style="background:#FFFFFF;border-color:#9CB2E6"></i>Low (&lt;2,200)</span>
+              </div>
+              <div class="p-matrix">${pMatrixHtml}</div>
+            </div>
+          </div>
+          <div class="p-meaning">
+            <span class="p-meaning-tag">What Does It Mean?</span>
+            <p class="p-meaning-text"><strong>High theoretical upside depends on long-run assumptions:</strong> Every valuation method and all 18 WACC-vs-growth scenarios stay above Rp1,315 (Base: Rp2,107, +60.2%). However, <strong>76.8% of the DCF value sits beyond 2030</strong>, and the cautious Bear case (Rp1,404) offers just +6.7% safety cushion if margins disappoint.</p>
+          </div>
+        </div>
+      </section>
+    `;
+
+    // --- PAGE 4: BBRI CREDIT RISK & BANK HEALTH ---
+    const cr = DATA.bbriCredit;
+    const crL = 54, crR = 558, crSt = (crR - crL) / (cr.length - 1);
+    const crX = (i) => crL + i * crSt;
+    const yNr = (v) => 148 - ((v - 2.0) / 1.6) * 110;
+    const yCv = (v) => 332 - ((v - 120) / 200) * 134;
+    const nplPoly = cr.map((d, i) => `${crX(i).toFixed(1)},${yNr(d.nplGross).toFixed(1)}`).join(" ");
+    const cocPoly = cr.slice(1).map((d, i) => `${crX(i + 1).toFixed(1)},${yNr(d.coc).toFixed(1)}`).join(" ");
+    const covPoly = cr.map((d, i) => `${crX(i).toFixed(1)},${yCv(d.coverage).toFixed(1)}`);
+
+    const bh = DATA.bbriHealth;
+    const bL = 42, bR = 304, bSt = (bR - bL) / bh.length;
+    const bX = (i) => bL + bSt * i + bSt / 2;
+    const yBRoe = (v) => 116 - ((v - 13) / 7) * 76;
+    const yBAmt = (v) => 332 - (v / 165) * 168;
+    const bRoePoly = bh.map((d, i) => `${bX(i).toFixed(1)},${yBRoe(d.roe).toFixed(1)}`).join(" ");
+
+    // Mini Radar on Page 4 Right (inside same card, right half x 330..580)
+    const rCx = 466, rCy = 180, rMax = 88;
+    const rAxes = [
+      { lbl: "NIM 6.5%",  v25: 6.54 / 8,    v23: 6.84 / 8 },
+      { lbl: "ROE 16.8%", v25: 16.84 / 22,  v23: 18.25 / 22 },
+      { lbl: "ROA 3.3%",  v25: 3.26 / 4.5,  v23: 3.93 / 4.5 },
+      { lbl: "CASA 70.9%",v25: 70.89 / 80,  v23: 64.55 / 80 },
+      { lbl: "CAR 21.1%", v25: 21.06 / 30,  v23: 25.23 / 30 },
+      { lbl: "CIR 38.9%", v25: (100 - 38.92) / 75, v23: (100 - 37.74) / 75 }
+    ];
+    const rPt = (idx, f) => {
+      const a = (-90 + idx * 60) * Math.PI / 180;
+      return [rCx + rMax * f * Math.cos(a), rCy + rMax * f * Math.sin(a)];
+    };
+    const rHexes = [0.33, 0.66, 1].map((l) => `<polygon points="${rAxes.map((_, i) => rPt(i, l).map((n) => n.toFixed(1)).join(",")).join(" ")}" fill="${l === 0.66 ? "url(#p4b-hl)" : "none"}" stroke="${l === 1 ? "#9CB2E6" : "#D6E0F5"}" stroke-width="1.1"/>`).join("");
+    const rSpokes = rAxes.map((ax, i) => {
+      const [ex, ey] = rPt(i, 1);
+      const a = (-90 + i * 60) * Math.PI / 180;
+      const lx = rCx + (rMax + 20) * Math.cos(a);
+      const ly = rCy + (rMax + 18) * Math.sin(a);
+      const anc = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+      return `<line x1="${rCx}" y1="${rCy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#D6E0F5" stroke-width="1"/><text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anc}" class="svg-mono" fill="#0F172A" font-size="10.5" font-weight="800">${ax.lbl}</text>`;
+    }).join("");
+    const rPoly23 = rAxes.map((ax, i) => rPt(i, ax.v23).map((n) => n.toFixed(1)).join(",")).join(" ");
+    const rPoly25 = rAxes.map((ax, i) => rPt(i, ax.v25).map((n) => n.toFixed(1)).join(",")).join(" ");
+
+    const page4 = `
+      <section class="p-page">
+        <header class="p-head">
+          <div class="p-head-left">
+            <div class="p-kicker-row"><span class="p-badge">04 · BBRI · BANKING ENGINE</span><span class="p-basis">Consolidated Financials &amp; Bank-Only Regulatory Ratios FY2021–2025 (BRI AR 2025 · No Forecast Model)</span></div>
+            <h1 class="p-title">BBRI: Fast Loan Growth Meets Rising Credit Stress &amp; Thinner Buffers</h1>
+          </div>
+          <div class="p-head-right">
+            <div class="p-hero-pill"><span class="p-hero-val">3.29% · 165.1%</span><span class="p-hero-lbl">Gross NPL &amp; coverage</span></div>
+            <span class="p-pg">PAGE 4 / 5</span>
+          </div>
+        </header>
+        <div class="p-body">
+          <div class="p-cols two-eq">
+            <div class="p-card">
+              <div class="p-card-head"><h2 class="p-card-title">Credit Risk &amp; Reserve Coverage (2021–2025)</h2><span class="p-card-sub">Query 05</span></div>
+              <div class="p-legend">
+                <span class="legend-item"><i class="swatch solid"></i>Gross NPL %</span>
+                <span class="legend-item"><i class="swatch dashed"></i>Cost of Credit % (Derived)</span>
+                <span class="legend-item"><i class="swatch hatch"></i>NPL Coverage %</span>
+              </div>
+              <svg viewBox="0 0 584 366">
+                ${printDefs("p4a")}
+                <text x="${crL}" y="24" class="svg-mono" fill="#52627A" font-size="11.5" font-weight="800">GROSS NPL &amp; COST OF CREDIT (%)</text>
+                ${[2.0, 2.5, 3.0, 3.5].map((t) => `<line x1="${crL}" y1="${yNr(t)}" x2="${crR}" y2="${yNr(t)}" stroke="${t === 2.0 ? "#9CB2E6" : "#E4EBF7"}" stroke-width="1"/><text x="${crL - 8}" y="${yNr(t) + 4}" text-anchor="end" fill="#52627A" font-size="11.5" font-weight="600">${t.toFixed(1)}%</text>`).join("")}
+                <text x="${crL}" y="182" class="svg-mono" fill="#52627A" font-size="11.5" font-weight="800">NPL COVERAGE CUSHION (%) — BANK-ONLY</text>
+                ${[150, 225, 300].map((t) => `<line x1="${crL}" y1="${yCv(t)}" x2="${crR}" y2="${yCv(t)}" stroke="#E4EBF7" stroke-width="1"/><text x="${crL - 8}" y="${yCv(t) + 4}" text-anchor="end" fill="#52627A" font-size="11.5" font-weight="600">${t}%</text>`).join("")}
+                <line x1="${crL}" y1="332" x2="${crR}" y2="332" stroke="#0F172A" stroke-width="1.6"/>
+                <path d="M ${crX(0)},332 L ${covPoly.join(" L ")} L ${crX(4)},332 Z" fill="url(#p4a-hl)"/>
+                <polyline fill="none" stroke="#2248F5" stroke-width="2.6" points="${covPoly.join(" ")}"/>
+                <polyline fill="none" stroke="#2248F5" stroke-width="2.6" points="${nplPoly}"/>
+                <polyline fill="none" stroke="#0F172A" stroke-width="2.3" stroke-dasharray="7 4" points="${cocPoly}"/>
+                ${cr.map((d, i) => `
+                  <circle cx="${crX(i)}" cy="${yNr(d.nplGross)}" r="4.5" fill="#2248F5" stroke="#FFFFFF" stroke-width="1.8"/>
+                  ${d.coc !== null ? `<circle cx="${crX(i)}" cy="${yNr(d.coc)}" r="4.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>` : ""}
+                  <circle cx="${crX(i)}" cy="${yCv(d.coverage)}" r="4.5" fill="#2248F5" stroke="#FFFFFF" stroke-width="1.8"/>
+                  <text x="${crX(i)}" y="352" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="750">${d.yr}</text>
+                `).join("")}
+                <text x="${crX(1)}" y="${yNr(2.82) - 10}" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="12" font-weight="800">2.82%</text>
+                <text x="${crX(2)}" y="${yNr(2.45) + 20}" text-anchor="middle" class="svg-mono" fill="#0F172A" font-size="12" font-weight="800">CoC 2.45%</text>
+                <text x="${crX(4)}" y="${yNr(3.29) - 11}" text-anchor="end" class="svg-mono" fill="#2248F5" font-size="12" font-weight="800">NPL 3.29%</text>
+                <text x="${crX(4)}" y="${yNr(3.25) + 20}" text-anchor="end" class="svg-mono" fill="#0F172A" font-size="12" font-weight="800">CoC 3.25%</text>
+                <text x="${crX(1)}" y="${yCv(291.54) - 10}" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="12" font-weight="800">291.5% Peak</text>
+                <rect x="${crX(4) - 126}" y="${yCv(165.14) - 34}" width="128" height="23" rx="11" fill="#2248F5"/>
+                <text x="${crX(4) - 62}" y="${yCv(165.14) - 18.5}" text-anchor="middle" class="svg-mono" fill="#FFFFFF" font-size="11.5" font-weight="800">5-YR LOW: 165.1%</text>
+              </svg>
+            </div>
+            <div class="p-card">
+              <div class="p-card-head"><h2 class="p-card-title">Earnings Engine &amp; Bank Health Radar</h2><span class="p-card-sub">Query 06</span></div>
+              <div class="p-legend">
+                <span class="legend-item"><i class="swatch solid"></i>NII (IDR T)</span>
+                <span class="legend-item"><i class="swatch hatch"></i>Net Income</span>
+                <span class="legend-item"><i class="swatch line"></i>ROE %</span>
+                <span class="legend-item"><i class="swatch dashed"></i>FY23 Peak Ref</span>
+              </div>
+              <svg viewBox="0 0 604 366">
+                ${printDefs("p4b")}
+                <text x="${bL}" y="24" class="svg-mono" fill="#52627A" font-size="11" font-weight="800">ROE BANK-ONLY (%)</text>
+                ${[14, 17, 20].map((t) => `<line x1="${bL}" y1="${yBRoe(t)}" x2="${bR}" y2="${yBRoe(t)}" stroke="#E4EBF7" stroke-width="1"/><text x="${bL - 6}" y="${yBRoe(t) + 4}" text-anchor="end" fill="#52627A" font-size="11" font-weight="600">${t}%</text>`).join("")}
+                <text x="${bL}" y="148" class="svg-mono" fill="#52627A" font-size="11" font-weight="800">NII &amp; NET INCOME (IDR T)</text>
+                ${[0, 50, 100, 150].map((t) => `<line x1="${bL}" y1="${yBAmt(t)}" x2="${bR}" y2="${yBAmt(t)}" stroke="${t === 0 ? "#0F172A" : "#E4EBF7"}" stroke-width="${t === 0 ? 1.6 : 1}"/><text x="${bL - 6}" y="${yBAmt(t) + 4}" text-anchor="end" fill="#52627A" font-size="11" font-weight="600">${t}</text>`).join("")}
+                <polyline fill="none" stroke="#0F172A" stroke-width="2.2" points="${bRoePoly}"/>
+                ${bh.map((d, i) => `
+                  <rect x="${(bX(i) - 18).toFixed(1)}" y="${yBAmt(d.nii).toFixed(1)}" width="16" height="${(332 - yBAmt(d.nii)).toFixed(1)}" rx="3" fill="#2248F5" stroke="#1835C4" stroke-width="1.2"/>
+                  <rect x="${(bX(i) + 2).toFixed(1)}" y="${yBAmt(d.ni).toFixed(1)}" width="16" height="${(332 - yBAmt(d.ni)).toFixed(1)}" rx="3" fill="url(#p4b-hb)" stroke="#4C6DF7" stroke-width="1.2"/>
+                  <circle cx="${bX(i)}" cy="${yBRoe(d.roe)}" r="3.8" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.6"/>
+                  ${i === 0 || i === 3 || i === 4 ? `<text x="${bX(i)}" y="${yBRoe(d.roe) + (i === 4 ? 17 : -11)}" text-anchor="middle" class="svg-mono" fill="#0F172A" font-size="11" font-weight="800">${d.roe.toFixed(1)}%</text>` : ""}
+                  ${i === 4 ? `<text x="${bX(i) - 10}" y="${yBAmt(d.nii) - 7}" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="10.5" font-weight="800">150.5</text><text x="${bX(i) + 12}" y="${yBAmt(d.ni) - 7}" text-anchor="middle" class="svg-mono" fill="#0F172A" font-size="10.5" font-weight="800">56.7</text>` : ""}
+                  <text x="${bX(i)}" y="352" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="750">${d.yr}</text>
+                `).join("")}
+
+                <line x1="324" y1="16" x2="324" y2="352" stroke="#E4EBF7" stroke-width="1.2"/>
+                <text x="${rCx}" y="26" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="12" font-weight="800">FY2025 BANK-ONLY RADAR</text>
+                ${rHexes}
+                ${rSpokes}
+                <polygon points="${rPoly23}" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <polygon points="${rPoly25}" fill="#2248F5" fill-opacity="0.16" stroke="#2248F5" stroke-width="2.4"/>
+                ${rAxes.map((ax, i) => {
+                  const [vx, vy] = rPt(i, ax.v25);
+                  return `<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4.2" fill="#2248F5" stroke="#FFFFFF" stroke-width="1.6"/>`;
+                }).join("")}
+                <text x="${rCx}" y="330" text-anchor="middle" fill="#52627A" font-size="11.5" font-weight="600">Solid: FY2025 · Dashed: FY2023 Peak</text>
+                <text x="${rCx}" y="348" text-anchor="middle" class="svg-mono" fill="#0F172A" font-size="11.5" font-weight="700">FY25 LDR 91.96% · Tier-1 CAR 19.93%</text>
+              </svg>
+            </div>
+          </div>
+          <div class="p-meaning">
+            <span class="p-meaning-tag">What Does It Mean?</span>
+            <p class="p-meaning-text"><strong>Scale is strong, but credit quality is the watchpoint:</strong> BBRI grew gross loans 12.3% and hit record Net Interest Income (Rp150.5T), yet higher loan-loss provisions pulled net profit down 5.5% to Rp56.7T and reduced NPL coverage from 291.5% to 165.1%. Cheap CASA deposits (70.89%) and high CAR capital (21.06%) remain key strengths.</p>
+          </div>
+        </div>
+      </section>
+    `;
+
+    // --- PAGE 5: SIDE-BY-SIDE SNAPSHOT, ESTIMATES & SOURCES ---
+    const pCmpCards = [
+      { t: "Top-Line Growth", a: "+7.2%", ab: "Revenue, consol.", b: "+12.3%", bb: "Loans (NII +5.5%)" },
+      { t: "Net Profit Growth", a: "+8.35%", ab: "Consol. YoY", b: "−5.49%", bb: "Consol. YoY" },
+      { t: "Return on Equity", a: "17.60%", ab: "Total equity + NCI", b: "16.84%", bb: "Bank-only reported" },
+      { t: "Implied Upside", a: "+60.2%", ab: "DCF Rp2,107 vs 1,315", b: "+27.5%", bb: "Med Rp4,055 vs 3,180" }
+    ].map((c) => `
+      <div class="p-cmp">
+        <div class="p-cmp-t">${c.t}</div>
+        <div class="p-cmp-grid">
+          <div class="p-cmp-box amrt"><div class="p-cmp-co">AMRT</div><div class="p-cmp-n">${c.a}</div><div class="p-cmp-b">${c.ab}</div></div>
+          <div class="p-cmp-box bbri"><div class="p-cmp-co">BBRI</div><div class="p-cmp-n">${c.b}</div><div class="p-cmp-b">${c.bb}</div></div>
+        </div>
+      </div>
+    `).join("");
+
+    const sLeft = 92, sRight = 1130;
+    const xPct = (v) => sLeft + ((v + 5) / 85) * (sRight - sLeft);
+    const ySA = 54, ySB = 118;
+
+    const pSrcShort = [
+      { id: "SOURCE 01", name: "AMRT_Financial_Model 1 (DCF FIXED).xlsx", txt: "AMRT FY21–25 actuals, FY26E–30E forecast & DCF (7 Sep 2026, MD5 881fb8f9)." },
+      { id: "SOURCE 02", name: "BBRI_AR_2025_EN.pdf", txt: "BBRI FY21–25 consolidated statements (pp. 26–29) & bank-only ratios (pp. 31–32)." },
+      { id: "SOURCE 03", name: "BBRI_analyst_targets.csv", txt: "10 media-reported broker calls (8 fundamental 12m calls form Rp4,055 median)." },
+      { id: "SOURCE 04", name: "BBRI README.md + Methodology Dossier", txt: "Secondary BBRI market price snapshot Rp3,180 dated 22 Sep 2026 (fallback)." }
+    ];
+    const pSrcGrid = pSrcShort.map((s) => `
+      <div class="p-src-item">
+        <div class="p-src-head"><span class="p-src-name">${s.name}</span><span class="p-src-tag">${s.id}</span></div>
+        <p class="p-src-txt">${s.txt}</p>
+      </div>
+    `).join("");
+
+    const page5 = `
+      <section class="p-page">
+        <header class="p-head">
+          <div class="p-head-left">
+            <div class="p-kicker-row"><span class="p-badge">05 · SIDE-BY-SIDE &amp; SOURCES</span><span class="p-basis">FY2025 Actuals · Market Prices 7–22 Sep 2026 · Queries 03, 07 &amp; 08</span></div>
+            <h1 class="p-title">Same Economy, Different Engines — Estimates &amp; Verified Sources</h1>
+          </div>
+          <div class="p-head-right">
+            <div class="p-hero-pill"><span class="p-hero-val">+60% / +28%</span><span class="p-hero-lbl">AMRT base vs BBRI median</span></div>
+            <span class="p-pg">PAGE 5 / 5</span>
+          </div>
+        </header>
+        <div class="p-body">
+          <div class="p-cmp-row">${pCmpCards}</div>
+          <div class="p-card" style="flex:0 0 198px;padding:10px 18px 8px">
+            <div class="p-card-head" style="margin-bottom:2px">
+              <h2 class="p-card-title">Price vs. Estimates (% Upside vs. Current Price)</h2>
+              <span class="p-card-sub">Ring = Price · Solid = Included · Dashed = Excluded (JPMorgan Jun-27 &amp; Bareksa)</span>
+            </div>
+            <svg viewBox="0 0 1164 158">
+              ${[0, 20, 40, 60, 80].map((t) => `<line x1="${xPct(t)}" y1="14" x2="${xPct(t)}" y2="138" stroke="${t === 0 ? "#0F172A" : "#DDE6F5"}" stroke-width="${t === 0 ? 1.8 : 1.1}" stroke-dasharray="${t === 0 ? "5 3" : "none"}"/><text x="${xPct(t)}" y="154" text-anchor="middle" class="svg-mono" fill="${t === 0 ? "#0F172A" : "#52627A"}" font-size="12" font-weight="${t === 0 ? 800 : 600}">${t === 0 ? "0% (Price)" : "+" + t + "%"}</text>`).join("")}
+
+              <text x="${sLeft - 14}" y="${ySA + 5}" text-anchor="end" class="svg-mono" fill="#2248F5" font-size="14" font-weight="800">AMRT</text>
+              <line x1="${sLeft}" y1="${ySA}" x2="${sRight}" y2="${ySA}" stroke="#D2DCF0" stroke-width="1.8"/>
+              <line x1="${xPct(6.74)}" y1="${ySA}" x2="${xPct(71.04)}" y2="${ySA}" stroke="#C7D5FD" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="${xPct(0)}" cy="${ySA}" r="7.5" fill="#FFFFFF" stroke="#2248F5" stroke-width="2.6"/>
+              <text x="${xPct(0)}" y="${ySA - 13}" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="12.5" font-weight="800">Rp1,315</text>
+              <line x1="${xPct(60.2)}" y1="${ySA - 15}" x2="${xPct(60.2)}" y2="${ySA + 15}" stroke="#2248F5" stroke-width="2.2"/>
+              <text x="${xPct(60.2)}" y="${ySA - 20}" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="12.5" font-weight="800">Base +60.2% (Rp2,107)</text>
+              <text x="${xPct(6.74) + 6}" y="${ySA + 22}" text-anchor="start" fill="#52627A" font-size="12" font-weight="600">Bear +6.7% (Rp1,404)</text>
+              <text x="${xPct(71.04)}" y="${ySA + 22}" text-anchor="middle" fill="#52627A" font-size="12" font-weight="600">Bull +71.0% (Rp2,249)</text>
+              ${DATA.amrtValuation.methods.map((m) => `<circle cx="${xPct(m.upside).toFixed(1)}" cy="${ySA}" r="${m.id === "dcf_base" ? 7 : 5.8}" fill="${m.style === "solid" ? "#2248F5" : "#5A79F2"}" stroke="#FFFFFF" stroke-width="1.8"/>`).join("")}
+
+              <text x="${sLeft - 14}" y="${ySB + 5}" text-anchor="end" class="svg-mono" fill="#2248F5" font-size="14" font-weight="800">BBRI</text>
+              <line x1="${sLeft}" y1="${ySB}" x2="${sRight}" y2="${ySB}" stroke="#D2DCF0" stroke-width="1.8"/>
+              <line x1="${xPct(15.1)}" y1="${ySB}" x2="${xPct(54.1)}" y2="${ySB}" stroke="#C7D5FD" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="${xPct(0)}" cy="${ySB}" r="7.5" fill="#FFFFFF" stroke="#2248F5" stroke-width="2.6"/>
+              <text x="${xPct(0)}" y="${ySB - 13}" text-anchor="middle" class="svg-mono" fill="#2248F5" font-size="12.5" font-weight="800">Rp3,180</text>
+              <line x1="${xPct(27.5)}" y1="${ySB - 15}" x2="${xPct(27.5)}" y2="${ySB + 15}" stroke="#0F172A" stroke-width="2.2"/>
+              <text x="${xPct(27.5)}" y="${ySB - 19}" text-anchor="middle" class="svg-mono" fill="#0F172A" font-size="12.5" font-weight="800">Median +27.5% (Rp4,055 · 8 fundamental 12m calls)</text>
+              <text x="${xPct(54.1)}" y="${ySB + 21}" text-anchor="middle" fill="#52627A" font-size="12" font-weight="600">High Rp4,900 (+54.1%)</text>
+              ${DATA.bbriTargets.calls.map((c) => {
+                const p = (c.target / DATA.bbriTargets.price - 1) * 100;
+                return `<circle cx="${xPct(p).toFixed(1)}" cy="${ySB}" r="${c.incl ? 6 : 5.2}" fill="${c.incl ? (c.target >= 4500 ? "#2248F5" : "#5A79F2") : "#FFFFFF"}" stroke="${c.incl ? "#FFFFFF" : "#475569"}" stroke-width="${c.incl ? 1.8 : 1.7}" stroke-dasharray="${c.incl ? "none" : "2.5 2"}"/>`;
+              }).join("")}
+            </svg>
+          </div>
+          <div class="p-cols src-split" style="flex:1">
+            <div class="p-card" style="padding:12px 15px">
+              <div class="p-card-head" style="margin-bottom:7px"><h2 class="p-card-title">Verified Data Sources (docs/sources.md)</h2><span class="p-card-sub">16 / 16 Audit Gates Passing</span></div>
+              <div class="p-src-grid">${pSrcGrid}</div>
+            </div>
+            <div class="p-card" style="padding:12px 15px">
+              <div class="p-card-head" style="margin-bottom:7px"><h2 class="p-card-title">What It Means &amp; Honesty Rules</h2><span class="p-card-sub">Zero Blended Bases</span></div>
+              <div class="p-rules">
+                <p class="p-rule-line"><strong>Takeaway:</strong> AMRT offers steadier retail profit (+8.35%) with valuation tied to post-2030 forecasts; BBRI grows loans faster (+12.3%) while trading on a credit-quality recovery bet.</p>
+                <p class="p-rule-line"><strong>Strict Limits:</strong> AMRT 2026E–2030E are assumptions (not guidance); BBRI has no forecast model and uses a secondary Rp3,180 snapshot + media-reported calls. Stale Rp1,933 AMRT vintage &amp; H1-2026 media numbers are excluded.</p>
+                <div class="p-disclaimer">Research &amp; educational material only — not investment advice or a stock recommendation.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    deck.innerHTML = page1 + page2 + page3 + page4 + page5;
+  }
+
   // Boot
   initBottomPills();
   renderCurrentSlide(null);
+  renderPrintDeck();
 })();
 </script>
 </body>

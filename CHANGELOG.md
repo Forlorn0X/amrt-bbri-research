@@ -9,11 +9,13 @@ All notable changes to this project are documented here. The format follows [Kee
 - Full-screen interactive 8-slide research presentation deck in `dashboard/AMRT_BBRI_dashboard.html`, covering all 8 saved SQL queries (`01` through `08`), including previously uncharted AMRT Cash Flow vs. Net Income (`02`), AMRT WACC x Terminal Growth Sensitivity Matrix (`04`), and BBRI's 6-axis Bank Health Radar (`06`).
 - Left/right arrow navigation, keyboard arrow shortcuts (`←`/`→`, plus `1`/`2`/`3` for view tabs), touch swipe support, and bottom quick-jump slide pills.
 - Three top-level tabs per slide: **Chart** (animated SVG + interactive hover readouts), **Information** (plain-English **"What does it mean?"** explanation + 3 key takeaway stat tiles), and **Sources** (per-chart document lineage, SQL query trace, accounting basis rules, and link to `AMRT_BBRI_dashboard.pdf`).
-- Developer handoff change log at `docs/DEMO_CHANGELOG.md` summarizing every UI, data-mapping, and deployment change for GitHub updates.
+- Built-in `@media print` 5-page cobalt-blue blueprint print deck inside `dashboard/AMRT_BBRI_dashboard.html` so printing or exporting via headless Edge/Chrome (`--print-to-pdf`) reproduces the matching PDF directly from the same verified data layer.
+- Developer handoff change log at `docs/DEMO_CHANGELOG.md` summarizing every UI, PDF, data-mapping, and deployment change for GitHub updates.
 
 ### Changed
 
 - Redesigned `dashboard/AMRT_BBRI_dashboard.html` from a static fixed-1280px beige print layout into a responsive, uncluttered cobalt-blue architectural blueprint aesthetic (`#EEF2F9` grid canvas, `#FFFFFF` cards, `#2248F5` primary cobalt, `#C7D5FD` periwinkle, and SVG diagonal hatch patterns) with larger readable typography (minimum 14px UI labels, 16–18px body text) and smooth entry/hover animations while remaining 100% self-contained (zero CDN or external dependencies).
+- Re-exported `dashboard/AMRT_BBRI_dashboard.pdf` as an uncluttered 5-page 16:9 widescreen cobalt-blue blueprint summary covering all 8 SQL queries, plain-English "What Does It Mean?" boxes on every page, and verified sources/honesty rules.
 - Updated `index.html` redirect screen palette to match the cobalt-blue blueprint theme.
 - Corrected two minor display rounding discrepancies from the prior editorial draft against `db/amrt_bbri.sqlite` (BBRI FY2022 NII `124.6T` and FY2024 attributable net income `59.9T`).
 
