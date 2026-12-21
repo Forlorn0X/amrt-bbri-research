@@ -37,9 +37,17 @@ In plain terms: it turns a pile of PDFs, a spreadsheet and a CSV into one locked
 
 [forlorn0x.github.io/amrt-bbri-research](https://forlorn0x.github.io/amrt-bbri-research/) is the live dashboard (published by the Pages workflow from `index.html` and `dashboard/` only). You can also open [dashboard/AMRT_BBRI_dashboard.html](dashboard/AMRT_BBRI_dashboard.html) in a browser, or read the [PDF version](dashboard/AMRT_BBRI_dashboard.pdf). Every number on the dashboard comes from the saved SQL queries.
 
-![AMRT dashboard page 1: revenue 2021A-2030E with EBIT margin, and valuation methods against the Rp1,315 price anchor](dashboard/preview/exhibit-page1.png)
+![Demo slide 01: the research overview, AMRT and BBRI feeding one SQLite core with four KPI cards](dashboard/preview/demo-slide-01-overview.png)
 
-The full set: [page 1 AMRT](dashboard/preview/exhibit-page1.png), [page 2 BBRI](dashboard/preview/exhibit-page2.png), [page 3 side by side](dashboard/preview/exhibit-page3.png). Every number on them comes from the saved SQL queries.
+Screenshots taken from the live demo site (cobalt blueprint deck). Every number on them comes from the saved SQL queries.
+
+| Slide 02: AMRT revenue and margin | Slide 04: valuation and terminal value |
+|---|---|
+| ![AMRT revenue columns with EBIT margin line, 2021A-2030E](dashboard/preview/demo-slide-02-amrt-margin.png) | ![Valuation bars against the price anchor with a terminal value donut](dashboard/preview/demo-slide-04-valuation.png) |
+| **Slide 06: BBRI credit quality** | **Slide 07: BBRI earnings and health radar** |
+| ![Gross NPL, cost of credit and NPL coverage cushion 2021-2025](dashboard/preview/demo-slide-06-bbri-credit.png) | ![NII and net income columns with ROE line against the bank health radar](dashboard/preview/demo-slide-07-bbri-radar.png) |
+| **Slide 08: side-by-side snapshot** | **Slide 01: Information tab ("What does it mean?")** |
+| ![Comparison cards and the price strip plot for both companies](dashboard/preview/demo-slide-08-snapshot.png) | ![Plain-English explanation of slide 01 with takeaways and stat tiles](dashboard/preview/demo-slide-01-information.png) |
 
 ## How it works
 
@@ -153,7 +161,7 @@ dashboard/
   AMRT_BBRI_dashboard.html  interactive dashboard, print-ready (own SVG charts, no external assets)
   AMRT_BBRI_dashboard.pdf   PDF export
   AMRT_BBRI_institutional.html  the same pages in the institutional editorial style (source of the previews)
-  preview/                  page PNGs used in this README and as GitHub examples
+  preview/                  screenshots captured from the live demo site
 CONTRIBUTING.md    how to run the gates and tests, and how to change a number
 CHANGELOG.md       release notes
 ```
