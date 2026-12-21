@@ -3,20 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMRT &amp; BBRI research dashboard</title>
+<title>AMRT &amp; BBRI — Interactive Research Demo</title>
 <meta http-equiv="refresh" content="0; url=dashboard/AMRT_BBRI_dashboard.html">
 <link rel="canonical" href="dashboard/AMRT_BBRI_dashboard.html">
 <style>
-  body { margin: 0; padding: 48px 24px; background: #f6f1e8; color: #1d1d1f;
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; }
-  a { color: #b0651d; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+    background-color: #EEF2F9;
+    background-image:
+      linear-gradient(rgba(34, 72, 245, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 72, 245, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #0F172A;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 560px;
+    background: #FFFFFF;
+    border: 1px solid #D2DCF0;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 18px 48px -22px rgba(24, 53, 196, 0.16);
+  }
+  a {
+    color: #2248F5;
+    font-weight: 600;
+  }
 </style>
 </head>
 <body>
 <main>
-  <p>Opening the <a href="dashboard/AMRT_BBRI_dashboard.html">AMRT &amp; BBRI research dashboard</a>&hellip;</p>
-  <p>The dashboard is also available as a <a href="dashboard/AMRT_BBRI_dashboard.pdf">PDF</a>.
+  <p>Opening the <a href="dashboard/AMRT_BBRI_dashboard.html">AMRT &amp; BBRI interactive research demo</a>&hellip;</p>
+  <p>A printable summary is also available as a <a href="dashboard/AMRT_BBRI_dashboard.pdf">PDF</a>.
   Research and educational material only, not investment advice.</p>
 </main>
 <script>location.replace("dashboard/AMRT_BBRI_dashboard.html");</script>
