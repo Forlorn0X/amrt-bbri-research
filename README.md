@@ -1,18 +1,107 @@
 # AMRT & BBRI research database
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://forlorn0x.github.io/amrt-bbri-research/)
+[![CI](https://github.com/Forlorn0X/amrt-bbri-research/actions/workflows/ci.yml/badge.svg)](https://github.com/Forlorn0X/amrt-bbri-research/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue)](https://www.python.org/)
 
 An auditable SQLite research data layer for AMRT and BBRI, built from public filings and research documents.
+
+## What is it?
 
 A small, auditable SQLite data layer for two Indonesian listed companies: AMRT (retail) and BBRI (bank). It is built from public filings and research documents (BBRI's annual report, analyst targets, a market snapshot) plus one canonical AMRT Excel model, all listed in `docs/sources.md`. The source files are not in this repo; `data/raw/MANIFEST.json` records each file's name, size and sha256.
 
 This is the SQL layer of a three-part plan (SQL layer, Power BI pages, short interview story). It is research and educational material only, not investment advice.
 
-**Demo:** [forlorn0x.github.io/amrt-bbri-research](https://forlorn0x.github.io/amrt-bbri-research/) is the live dashboard (published by the Pages workflow from `index.html` and `dashboard/` only), or open [dashboard/AMRT_BBRI_dashboard.html](dashboard/AMRT_BBRI_dashboard.html) in a browser, or read the [PDF version](dashboard/AMRT_BBRI_dashboard.pdf). The HTML and PDF hold the same three-page institutional dashboard, and every number on it comes from the saved SQL queries.
+## What does it mean?
+
+Every figure in the database can be traced back to a document and a page. Nothing is typed in by hand and trusted: the loader refuses stale or mismatched inputs, and 16 automated gates re-check the numbers on every run. If a number changes, you can see which source page changed it, and if a source is wrong, the database fails loudly instead of quietly drifting.
+
+In plain terms: it turns a pile of PDFs, a spreadsheet and a CSV into one locked-down file that answers eight fixed questions, and it proves each answer.
+
+## What is it useful for?
+
+- **Answering research questions quickly:** eight saved questions (margin trend, cash flow vs. profit, valuation upside and sensitivity, credit risk, bank health, target-price spread, a two-company snapshot) each return a ready table from the committed database, no setup and no network.
+- **Keeping numbers honest:** a change to any figure must carry a source page, and the gates catch broken rows, stale model versions and cost drift.
+- **Showing your work:** each fact row carries a `source_id`, so a reader can jump from a percentage to the exact document page.
+- **Learning a clean analytics stack:** a star schema, a tested loader, a small SQL query library and a zero-dependency dashboard in one small repo.
+
+## Who is it useful for?
+
+- **Analysts and researchers** who need repeatable figures on AMRT or BBRI with a visible audit trail.
+- **Reviewers and interviewers** who want to see data engineering done carefully: schema, gates, tests, provenance.
+- **Students** learning SQL, SQLite and financial-statement structure on a small, real dataset.
+- **Not for:** live trading or price data (the prices are dated snapshots), or anyone who needs investment advice (this is not that).
+
+## Demo
+
+[forlorn0x.github.io/amrt-bbri-research](https://forlorn0x.github.io/amrt-bbri-research/) is the live dashboard (published by the Pages workflow from `index.html` and `dashboard/` only). You can also open [dashboard/AMRT_BBRI_dashboard.html](dashboard/AMRT_BBRI_dashboard.html) in a browser, or read the [PDF version](dashboard/AMRT_BBRI_dashboard.pdf). Every number on the dashboard comes from the saved SQL queries.
 
 ![AMRT dashboard page 1: revenue 2021A-2030E with EBIT margin, and valuation methods against the Rp1,315 price anchor](dashboard/preview/exhibit-page1.png)
 
 The full set: [page 1 AMRT](dashboard/preview/exhibit-page1.png), [page 2 BBRI](dashboard/preview/exhibit-page2.png), [page 3 side by side](dashboard/preview/exhibit-page3.png). Every number on them comes from the saved SQL queries.
+
+## How it works
+
+Source documents become a database, the database answers fixed questions, and the gates refuse anything that does not reconcile.
+
+```mermaid
+flowchart LR
+  subgraph SRC["Source documents (not in the repo)"]
+    A["AMRT Excel model<br/>actuals + forecast"]
+    B["BBRI annual report<br/>pp. 26-32"]
+    C["Analyst targets CSV<br/>price snapshot"]
+  end
+  subgraph LOAD["db/etl.py (atomic load)"]
+    D["Rebuild into a temp database<br/>assert vintages and anchors"]
+  end
+  subgraph DB["db/amrt_bbri.sqlite (committed)"]
+    E["8 tables + 3 views<br/>every fact row has a source_id"]
+  end
+  subgraph PROVE["Proof layer"]
+    F["db/checks.sql<br/>16 hard gates"]
+    G["8 saved queries<br/>db/queries/*.sql"]
+    H["tests/test_db.py<br/>anchors, rebuilds"]
+  end
+  subgraph OUT["Outputs"]
+    I["docs/sample-output.json"]
+    J["dashboard HTML + PDF"]
+    K["GitHub Pages demo"]
+  end
+  A --> D
+  B --> D
+  C --> D
+  D -->|"only if every assertion passes"| E
+  E --> F
+  E --> G
+  E --> H
+  G --> I
+  G --> J
+  J --> K
+```
+
+**Why the loader is safe:** it builds a temporary database, asserts everything, and only replaces the old file at the end. A failed load leaves the previous database untouched.
+
+```mermaid
+flowchart TD
+  S["Start load"] --> T["Write temp database"]
+  T --> V{"Every gate passes?<br/>row counts, audited anchors,<br/>identities, vintage, forecast scope"}
+  V -->|"No"| X["Exit 1<br/>old database is untouched"]
+  V -->|"Yes"| R["Replace db/amrt_bbri.sqlite"]
+  R --> Q["Run 8 queries + 16 gates"]
+  Q --> W["Write sample output<br/>and dashboard"]
+```
+
+**How a figure stays honest:** one number, one source page.
+
+```mermaid
+flowchart LR
+  P["Document page<br/>e.g. AR 2025 p. 28"] --> R["dim_source row<br/>file + page"]
+  R --> F["fact row<br/>value + source_id"]
+  F --> G{"Gate: matches the<br/>known audited value?"}
+  G -->|"Yes"| Q["Query output<br/>dashboard / sample JSON"]
+  G -->|"No"| X["Build fails loudly"]
+```
 
 ## What the data shows
 
@@ -61,9 +150,9 @@ docs/
 tests/
   test_db.py       the test suite: anchors, row counts, identities, absence of stale vintage, CSV-only and workbook rebuilds
 dashboard/
-  AMRT_BBRI_dashboard.html  three-page dashboard, print-ready (own SVG charts, no external assets)
-  AMRT_BBRI_dashboard.pdf   PDF export of the three pages
-  AMRT_BBRI_institutional.html  the same three pages in the institutional editorial style (source of the previews)
+  AMRT_BBRI_dashboard.html  interactive dashboard, print-ready (own SVG charts, no external assets)
+  AMRT_BBRI_dashboard.pdf   PDF export
+  AMRT_BBRI_institutional.html  the same pages in the institutional editorial style (source of the previews)
   preview/                  page PNGs used in this README and as GitHub examples
 CONTRIBUTING.md    how to run the gates and tests, and how to change a number
 CHANGELOG.md       release notes
@@ -104,15 +193,15 @@ CI (`.github/workflows/ci.yml`) runs the gates, all eight queries, a drift check
 
 ## Dashboard
 
-`dashboard/AMRT_BBRI_dashboard.html` (with its PDF export) is a three-page dashboard built from the verified query output:
+`dashboard/AMRT_BBRI_dashboard.html` (with its PDF export) is built from the verified query output. The current version is an 8-slide interactive deck with left/right arrows, a bottom slide bar, hover animations, and Information ("What does it mean?") and Sources tabs:
 
 1. **AMRT: can margins and DCF assumptions hold?** Revenue vs EBIT margin 2021A-2030E (forecast years dashed and lighter) and the valuation methods against the Rp1,315 price.
 2. **BBRI: is credit quality paying for growth?** NPL gross, NPL coverage and derived cost of credit, plus NII, attributable net income and ROE (bank-only).
-3. **Snapshot:** AMRT vs BBRI side by side, with each value's basis labelled, and where the price sits among the estimates.
+3. **And more:** AMRT cash flow vs. net income, AMRT WACC x growth sensitivity, the BBRI bank-health radar, and a two-company snapshot, with each value's basis labelled.
 
-It is plain HTML with inline SVG, so it opens in any browser and prints to three 16:9 pages with no external assets. Re-export the PDF from Edge or Chrome: `--headless --print-to-pdf` on the HTML file.
+It is plain HTML with inline SVG, so it opens in any browser and prints with no external assets.
 
-The page is a fixed 1280 px wide layout, so on a phone it scrolls horizontally instead of reflowing; a mobile layout is a `good first issue`.
+The page is a fixed-width layout, so on a phone it scrolls horizontally instead of reflowing; a mobile layout is a `good first issue`.
 
 ## Limits
 
