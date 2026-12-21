@@ -13,6 +13,8 @@ A small SQLite database for two Indonesian listed companies: AMRT (retail) and B
 
 The database answers eight fixed research questions. It also has a dashboard, and 16 automatic checks that prove the numbers.
 
+**Demo:** [forlorn0x.github.io/amrt-bbri-research](https://forlorn0x.github.io/amrt-bbri-research/) is the live dashboard (published by the Pages workflow from `index.html` and `dashboard/` only), or open [dashboard/AMRT_BBRI_dashboard.html](dashboard/AMRT_BBRI_dashboard.html) in a browser, or read the [PDF version](dashboard/AMRT_BBRI_dashboard.pdf). The HTML and PDF hold the same dashboard, and every number on it comes from the saved SQL queries.
+
 This is the SQL layer of a three-part plan: SQL layer, Power BI pages, short interview story. It is research and educational material only. It is not investment advice.
 
 ## What does it mean?
@@ -120,6 +122,32 @@ To regenerate the committed sample output:
 python db/run_queries.py --json --out docs/sample-output.json
 ```
 
+## What the data shows
+
+Three findings, each one copied from a saved query (the full output is in [`docs/sample-output.json`](docs/sample-output.json)):
+
+1. **AMRT FY2025: revenue Rp126.7T, EBIT margin 3.6%.** Revenue grew 7.2% on the year, the slowest of the five actual years (2021-2025), while the margin held near its 2024 level. The model forecasts the margin rising only to 4.0% by 2030. (`01_amrt_margin_trend.sql`)
+2. **AMRT valuation leans on the terminal value.** The DCF base case is Rp2,106.59 against the Rp1,315 anchor price (+60.2%), and 76.8% of that DCF enterprise value sits in the terminal value, so the result depends heavily on the long-run assumption. The bear case is Rp1,403.61 (+6.7%). (`03_amrt_valuation_upside.sql`)
+3. **BBRI FY2025: credit quality is paying for growth.** Gross loans grew 12.3%, but gross NPL rose from 2.94% to 3.29% and NPL coverage fell from 199.4% to 165.1%, the lowest in five years. (`05_bbri_credit_risk.sql`, `08_cross_company_snapshot.sql`)
+
+The BBRI target-price spread is wide too: 8 fundamental 12-month calls span Rp3,659 to Rp4,900 (median Rp4,055) around the Rp3,180 snapshot, +15.1% to +54.1% (`07_bbri_targets.sql`).
+
+## Quickstart
+
+Python 3.12, no database server needed (SQLite is in the standard library):
+
+```bash
+pip install -r requirements.txt
+python db/checks.py      # 16 hard gates
+python db/run_queries.py  # all 8 queries must return rows
+```
+
+You can also regenerate the committed sample output:
+
+```bash
+python db/run_queries.py --json --out docs/sample-output.json
+```
+
 ## What is here
 
 ```text
@@ -134,17 +162,19 @@ db/
   data/            the CSVs that feed the loader
   amrt_bbri.sqlite the built database (committed so checks run offline)
 docs/
-  DATA_CONTRACT.md schema v2 contract
-  sources.md       the four sources
-  metric-bases.md  consolidated vs bank-only bases
-  sample-output.json  output of all 8 queries
+  DATA_CONTRACT.md schema v2 contract: what changed and why (owner: architecture)
+  sources.md       the four sources, what each is used for and what was excluded
+  metric-bases.md  consolidated vs bank-only bases, unit by unit
+  sample-output.json  the output of all 8 queries, regenerated with run_queries.py --json --out
 tests/
-  test_db.py       anchors, row counts, identities, rebuilds
+  test_db.py       the test suite: anchors, row counts, identities, absence of stale vintage, CSV-only and workbook rebuilds
 dashboard/
-  AMRT_BBRI_dashboard.html  interactive dashboard, print-ready
+  AMRT_BBRI_dashboard.html  interactive 8-slide dashboard plus print-ready 5-page PDF layout (own SVG charts, no external assets)
   AMRT_BBRI_dashboard.pdf   5-page PDF export
-  AMRT_BBRI_institutional.html  institutional editorial style
+  AMRT_BBRI_institutional.html  the same pages in the institutional editorial style
   preview/                  screenshots from the live demo site
+CONTRIBUTING.md    how to run the gates and tests, and how to change a number
+CHANGELOG.md       release notes
 ```
 
 ## Sources
@@ -160,12 +190,12 @@ Every fact row carries a `source_id`. `dim_source` records the file and page. De
 
 ## Honesty rules baked in
 
-- AMRT forecast years are flagged `is_forecast = 1`. Nothing else is forecast.
-- BBRI bank-only ratios are labelled `bank_only_reported`. They are never mixed with consolidated figures.
-- Price lives in its own table (`dim_price`) with one primary anchor per company. Valuation upside is computed in SQL (`v_valuation_priced`), never stored.
-- The loader refuses the stale Rp1,933 model vintage. It asserts the Rp2,106.59 DCF base and the Rp1,997.73 50/50 target.
-- The loader builds a temporary database and asserts everything first. A failed load leaves the previous database unchanged.
-- A number changes only with a source page. See `CONTRIBUTING.md`.
+- AMRT forecast years are flagged `is_forecast = 1`; nothing else is forecast.
+- BBRI bank-only ratios are labelled `bank_only_reported`, never mixed with consolidated figures.
+- Price lives in its own table (`dim_price`) with one primary anchor per company, enforced by a partial unique index; valuation upside is computed in SQL (`v_valuation_priced`), never stored as a fetched percentage.
+- The loader refuses the stale Rp1,933 model vintage and asserts the Rp2,106.59 DCF base and Rp1,997.73 50/50 target.
+- The loader builds a temp database, asserts everything, and only then replaces the old file: a failed load leaves the previous database untouched.
+- A number changes only with a source page: see `CONTRIBUTING.md`.
 
 ## Rebuild and verify
 
@@ -190,10 +220,12 @@ The dashboard (and its PDF export) is built from the verified query output. It i
 
 It is plain HTML with inline SVG. It opens in any browser and prints with no external assets. The page has a fixed width, so on a phone it scrolls sideways. A mobile layout is a `good first issue`.
 
+The PDF link in the Sources tab opens the 5-page print deck, which is hidden on screen.
+
 ## Limits
 
 - BBRI has no spreadsheet model. It is actuals plus third-party targets only.
 - The AMRT model's forecast is an assumption set, not a filing fact.
-- Terminal value is about 77% of AMRT's DCF value, so the valuation leans on that assumption.
-- BBRI has no price in the database. Query 07 uses a documented, dated secondary snapshot (Rp3,180).
+- Terminal value is about 77% of AMRT's DCF enterprise value, so the valuation leans on the terminal assumption.
+- BBRI has no price in the database, so query 07 uses a documented, dated secondary snapshot (Rp3,180) until one is loaded.
 - The BBRI target prices are media-reported secondary data, not broker primary documents.

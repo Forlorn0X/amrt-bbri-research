@@ -10,15 +10,15 @@
 
 | File | Action | Summary |
 |---|---|---|
-| `dashboard/AMRT_BBRI_dashboard.html` | Modified (Full UI + Print Redesign) | Replaced the static 3-page fixed-1280px beige layout with a full-screen, responsive, animated 8-slide interactive blueprint demo plus a matching 5-page `@media print` cobalt blueprint deck — 100% self-contained HTML/CSS/SVG/JS (zero CDN, zero external fonts or images). |
+| `dashboard/AMRT_BBRI_dashboard.html` | Modified (Full UI + Print Redesign) | Replaced the static 3-page fixed-1280px beige layout with a full-screen, responsive, animated 8-slide interactive blueprint demo plus a matching 5-page `@media print` cobalt blueprint deck: 100% self-contained HTML/CSS/SVG/JS (zero CDN, zero external fonts or images). |
 | `dashboard/AMRT_BBRI_dashboard.pdf` | Modified (Re-exported) | Re-exported directly from `dashboard/AMRT_BBRI_dashboard.html` via headless Edge `--print-to-pdf` as a clean 5-page 16:9 widescreen cobalt-blue blueprint summary covering all 8 SQL queries with plain-English **"What Does It Mean?"** callouts on every page. |
 | `index.html` | Modified | Updated the fallback redirect card styling from warm beige (`#f6f1e8` / `#b0651d`) to the cobalt-blue architectural theme (`#EEF2F9` / `#2248F5`) so there is no visual flash on GitHub Pages load. |
 | `CHANGELOG.md` | Modified | Documented all additions and changes under `[Unreleased]` following Keep a Changelog 1.1.0. |
 | `docs/DEMO_CHANGELOG.md` | Added | This developer-facing change log for GitHub PR review and deployment notes. |
 
 **Unchanged by design:**
-- `dashboard/AMRT_BBRI_institutional.html` — untouched.
-- `dashboard/preview/*` — refreshed on 2026-12-22: new screenshots of the demo charts (slides 01, 02, 04, 06, 07, 08 and the slide 01 Information tab), and the old warm-beige `page1-3.png` removed.
+- `dashboard/AMRT_BBRI_institutional.html` - untouched.
+- `dashboard/preview/*` - refreshed on 2026-12-22: new screenshots of the demo charts (slides 01, 02, 04, 06, 07, 08 and the slide 01 Information tab), and the old warm-beige `page1-3.png` removed.
 - `.github/workflows/ci.yml` — already copies `index.html`, `.nojekyll`, `dashboard/AMRT_BBRI_dashboard.html`, and `dashboard/AMRT_BBRI_dashboard.pdf` into `_site/`; no workflow change required.
 
 ---
